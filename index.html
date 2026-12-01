@@ -539,6 +539,12 @@
             font-weight: 700;
         }
 
+        .status-uptime {
+            color: #ffffff;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
         .status-dot {
             width: 8px;
             height: 8px;
@@ -1574,7 +1580,7 @@
                 <div class="avatar-spin-ring"></div>
                 <div class="avatar-ring"></div>
                 <div class="avatar-core">
-                    <img id="kickAvatar" alt="RaRBennn" draggable="false">
+                    <img id="kickAvatar" alt="RaRBennn" draggable="false" referrerpolicy="no-referrer">
                     <div id="avatarFallback">R<span>B</span></div>
                 </div>
             </div>
@@ -1711,7 +1717,7 @@
                     <!-- EN ÇOK İZLENEN KLİP -->
                     <button type="button" class="clip-card top-clip" id="topClipBtn">
                         <div class="clip-thumb-box">
-                            <img id="topClipThumb" alt="En Çok İzlenen Klip">
+                            <img id="topClipThumb" alt="En Çok İzlenen Klip" referrerpolicy="no-referrer">
                             <div class="clip-thumb-shade"></div>
                             <span class="clip-tag">EN ÇOK İZLENEN</span>
                             <span class="clip-play-pill">
@@ -1732,7 +1738,7 @@
                     <!-- SON KLİP -->
                     <button type="button" class="clip-card latest-clip" id="latestClipBtn">
                         <div class="clip-thumb-box">
-                            <img id="latestClipThumb" alt="Son Klip">
+                            <img id="latestClipThumb" alt="Son Klip" referrerpolicy="no-referrer">
                             <div class="clip-thumb-shade"></div>
                             <span class="clip-tag">SON KLİP</span>
                             <span class="clip-play-pill">
@@ -2905,7 +2911,7 @@
         });
     </script>
 
-    <!-- Kick Canlı Yayın, Ekstra & Klipler Otomatik Çekme & Saf Video Oynatıcı -->
+    <!-- Kick Canlı Yayın, Süre, Başlık, Profil Resmi & Klipler (Proxy Destekli Sağlam API Katmanı) -->
     <script>
         const channel = "rarbennn";
         const liveStreamUrl = `https://kick.com/${channel}`;
@@ -2919,7 +2925,11 @@
         const kickAvatar = document.getElementById("kickAvatar");
         const avatarFallback = document.getElementById("avatarFallback");
         const tiltContainer = document.getElementById("tiltContainer");
+
         let isStreamLive = false;
+        let currentStreamViewers = "0";
+        let currentStreamStartMs = null;
+        let uptimeTimerId = null;
 
         let loadedClips = {
             top: null,
@@ -2940,11 +2950,120 @@
             }
         });
 
-        function fetchWithTimeout(url, timeoutMs = 4500) {
+        function fetchWithTimeout(url, timeoutMs = 5500) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
-            return fetch(url, { cache: "no-store", signal: controller.signal })
-                .finally(() => clearTimeout(timer));
+            return fetch(url, {
+                cache: "no-store",
+                signal: controller.signal,
+                headers: {
+                    "Accept": "application/json, text/plain, */*"
+                }
+            }).finally(() => clearTimeout(timer));
+        }
+
+        function unwrapProxyPayload(rawText) {
+            if (!rawText) return null;
+            const trimmed = rawText.trim();
+            try {
+                const parsed = JSON.parse(trimmed);
+                if (parsed && typeof parsed.contents === "string") {
+                    return JSON.parse(parsed.contents);
+                }
+                return parsed;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function fetchKickJson(path) {
+            const targetUrl = `https://kick.com${path}`;
+            const candidateUrls = [
+                targetUrl,
+                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+                `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`
+            ];
+
+            for (const url of candidateUrls) {
+                try {
+                    const res = await fetchWithTimeout(url, 5500);
+                    if (!res.ok) continue;
+                    const txt = await res.text();
+                    const data = unwrapProxyPayload(txt);
+                    if (data && typeof data === "object") {
+                        return data;
+                    }
+                } catch (_) {}
+            }
+            return null;
+        }
+
+        function parseStartTimeMs(streamObj) {
+            if (!streamObj || typeof streamObj !== "object") return null;
+            const candidates = [
+                streamObj.start_time,
+                streamObj.started_at,
+                streamObj.created_at,
+                streamObj.livestream?.start_time,
+                streamObj.livestream?.started_at,
+                streamObj.livestream?.created_at
+            ];
+
+            for (const val of candidates) {
+                if (!val) continue;
+                if (typeof val === "number" && Number.isFinite(val)) {
+                    return val < 1e12 ? val * 1000 : val;
+                }
+                if (typeof val === "string") {
+                    const cleaned = val.includes(" ") && !val.includes("T")
+                        ? val.replace(" ", "T") + "Z"
+                        : val;
+                    const parsed = Date.parse(cleaned);
+                    if (Number.isFinite(parsed) && parsed > 0) {
+                        return parsed;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function formatLiveUptime(startMs) {
+            if (!startMs || !Number.isFinite(startMs)) return "";
+            const elapsedSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+            const hours = Math.floor(elapsedSec / 3600);
+            const mins = Math.floor((elapsedSec % 3600) / 60);
+            const secs = elapsedSec % 60;
+            if (hours > 0) {
+                return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+            }
+            return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        }
+
+        function renderLiveStatusBadge() {
+            if (!isStreamLive) return;
+            const uptimeStr = formatLiveUptime(currentStreamStartMs);
+            const uptimeHtml = uptimeStr
+                ? ` <span class="status-sep">•</span> <span class="status-uptime">${uptimeStr}</span>`
+                : "";
+            statusText.innerHTML = `YAYINDA <span class="status-sep">•</span> <span class="status-viewers">${currentStreamViewers}</span>${uptimeHtml}`;
+        }
+
+        function startUptimeInterval() {
+            if (uptimeTimerId) clearInterval(uptimeTimerId);
+            renderLiveStatusBadge();
+            uptimeTimerId = setInterval(() => {
+                if (isStreamLive && currentStreamStartMs) {
+                    renderLiveStatusBadge();
+                }
+            }, 1000);
+        }
+
+        function stopUptimeInterval() {
+            if (uptimeTimerId) {
+                clearInterval(uptimeTimerId);
+                uptimeTimerId = null;
+            }
+            currentStreamStartMs = null;
         }
 
         function triggerPressFx(el, clientX, clientY) {
@@ -3084,14 +3203,26 @@
 
         function normalizeClipItem(raw) {
             if (!raw || typeof raw !== "object") return null;
-            const id = raw.id || raw.clip_id || "";
-            const title = (raw.title || "İsimsiz Klip").trim();
-            const views = Number(raw.view_count ?? raw.views ?? 0) || 0;
-            const createdAt = raw.created_at || raw.started_at || "";
-            const duration = raw.duration || 0;
-            const thumb = raw.thumbnail_url || raw.thumbnail || raw.clip_thumbnail || "";
-            const streamUrl = raw.clip_url || raw.video_url || raw.playback_url || raw.stream_url || raw.mp4_url || "";
+            const id = raw.id || raw.clip_id || raw.uuid || "";
+            const title = (raw.title || raw.name || "İsimsiz Klip").trim();
+            const views = Number(raw.view_count ?? raw.views ?? raw.viewCount ?? 0) || 0;
+            const createdAt = raw.created_at || raw.started_at || raw.published_at || "";
+            const duration = raw.duration || raw.length || 0;
+            const thumb = raw.thumbnail_url
+                || raw.thumbnail
+                || raw.clip_thumbnail
+                || raw.thumbnail_src
+                || raw.vod?.thumbnail
+                || "";
+            const streamUrl = raw.clip_url
+                || raw.video_url
+                || raw.playback_url
+                || raw.stream_url
+                || raw.mp4_url
+                || raw.source
+                || "";
             const pageUrl = raw.url
+                || raw.clip_page_url
                 || (id ? `https://kick.com/${channel}/clips/${id}` : allClipsUrl);
 
             return {
@@ -3110,9 +3241,11 @@
             if (!payload) return [];
             if (Array.isArray(payload)) return payload;
             if (Array.isArray(payload.clips)) return payload.clips;
+            if (Array.isArray(payload.items)) return payload.items;
             if (payload.data) {
                 if (Array.isArray(payload.data)) return payload.data;
                 if (Array.isArray(payload.data.clips)) return payload.data.clips;
+                if (Array.isArray(payload.data.items)) return payload.data.items;
                 if (Array.isArray(payload.data.data)) return payload.data.data;
             }
             return [];
@@ -3128,6 +3261,7 @@
                 titleEl.textContent = "Klip Bulunamadı";
                 viewsEl.textContent = "Kick Klipler'e git";
                 extraEl.textContent = "KICK ↗";
+                thumbEl.style.display = "none";
                 return;
             }
 
@@ -3138,31 +3272,34 @@
                 : formatClipRelativeDate(clip.createdAt);
 
             if (clip.thumb) {
-                thumbEl.src = clip.thumb;
+                thumbEl.onerror = () => {
+                    thumbEl.style.display = "none";
+                };
                 thumbEl.onload = () => {
                     thumbEl.style.display = "block";
                 };
+                thumbEl.src = clip.thumb;
+            } else {
+                thumbEl.style.display = "none";
             }
         }
 
         async function loadChannelClips() {
-            const endpoints = [
-                `https://kick.com/api/v2/channels/${channel}/clips?sort=view&time=all`,
-                `https://kick.com/api/v2/channels/${channel}/clips`
+            const paths = [
+                `/api/v2/channels/${channel}/clips?sort=view&time=all`,
+                `/api/v2/channels/${channel}/clips?sort=date`,
+                `/api/v2/channels/${channel}/clips`
             ];
 
             let collected = [];
 
-            for (const url of endpoints) {
-                try {
-                    const res = await fetchWithTimeout(url, 4500);
-                    if (!res.ok) continue;
-                    const json = await res.json();
-                    const list = extractClipsArray(json).map(normalizeClipItem).filter(Boolean);
-                    if (list.length) {
-                        collected = collected.concat(list);
-                    }
-                } catch (_) {}
+            for (const path of paths) {
+                const json = await fetchKickJson(path);
+                if (!json) continue;
+                const list = extractClipsArray(json).map(normalizeClipItem).filter(Boolean);
+                if (list.length) {
+                    collected = collected.concat(list);
+                }
             }
 
             if (!collected.length) {
@@ -3302,56 +3439,83 @@
             }
         });
 
-        async function checkStream() {
-            try {
-                const response = await fetchWithTimeout(`https://kick.com/api/v2/channels/${channel}/livestream`, 3500);
-                if (response.status === 404) { setStatus("offline"); return; }
-                if (!response.ok) throw new Error("Status unavailable");
-                const result = await response.json();
-                const stream = result.data ?? result;
+        function applyStreamPayload(stream, fallbackChannelInfo = null) {
+            const activeStream = stream && (stream.id || stream.is_live || stream.viewer_count !== undefined)
+                ? stream
+                : (fallbackChannelInfo?.livestream && (fallbackChannelInfo.livestream.id || fallbackChannelInfo.livestream.is_live)
+                    ? fallbackChannelInfo.livestream
+                    : null);
 
-                if (stream && (stream.id || stream.is_live)) {
-                    const viewers = Number(stream.viewer_count ?? stream.viewers);
-                    setStatus("live", Number.isFinite(viewers) ? viewers.toLocaleString("tr-TR") : "0");
+            if (activeStream) {
+                const viewers = Number(
+                    activeStream.viewer_count
+                    ?? activeStream.viewers
+                    ?? activeStream.viewerCount
+                    ?? 0
+                );
+                const viewerStr = Number.isFinite(viewers) ? viewers.toLocaleString("tr-TR") : "0";
+                const startMs = parseStartTimeMs(activeStream) || parseStartTimeMs(fallbackChannelInfo);
 
-                    const categoryName = stream.category?.name || stream.subcategory?.name;
-                    const streamTitle = (stream.session_title || stream.title || "").trim();
-                    let hasMeta = false;
+                setStatus("live", viewerStr, startMs);
 
-                    if (categoryName) {
-                        streamCategory.textContent = `Kategori: ${categoryName}`;
-                        streamCategory.style.display = "block";
-                        hasMeta = true;
-                    } else {
-                        streamCategory.style.display = "none";
-                    }
+                const categoryName = activeStream.category?.name
+                    || activeStream.subcategory?.name
+                    || activeStream.category_name
+                    || fallbackChannelInfo?.recent_categories?.[0]?.name
+                    || "";
+                const streamTitle = (
+                    activeStream.session_title
+                    || activeStream.title
+                    || activeStream.stream_title
+                    || ""
+                ).trim();
 
-                    if (streamTitle) {
-                        streamTitlePill.textContent = streamTitle;
-                        streamTitlePill.style.display = "block";
-                        hasMeta = true;
-                    } else {
-                        streamTitlePill.style.display = "none";
-                    }
-
-                    streamMetaRow.classList.toggle("visible", hasMeta);
+                let hasMeta = false;
+                if (categoryName) {
+                    streamCategory.textContent = `Kategori: ${categoryName}`;
+                    streamCategory.style.display = "block";
+                    hasMeta = true;
                 } else {
-                    setStatus("offline");
+                    streamCategory.style.display = "none";
                 }
-            } catch (error) {
+
+                if (streamTitle) {
+                    streamTitlePill.textContent = streamTitle;
+                    streamTitlePill.style.display = "block";
+                    hasMeta = true;
+                } else {
+                    streamTitlePill.style.display = "none";
+                }
+
+                streamMetaRow.classList.toggle("visible", hasMeta);
+            } else {
                 setStatus("offline");
             }
         }
 
-        function setStatus(state, viewerLabel = "") {
+        async function checkStream(fallbackChannelInfo = null) {
+            try {
+                const result = await fetchKickJson(`/api/v2/channels/${channel}/livestream`);
+                const stream = result ? (result.data ?? result) : null;
+                applyStreamPayload(stream, fallbackChannelInfo);
+            } catch (_) {
+                applyStreamPayload(null, fallbackChannelInfo);
+            }
+        }
+
+        function setStatus(state, viewerLabel = "", startMs = null) {
             isStreamLive = state === "live";
             statusBox.className = "status " + state;
+
             if (isStreamLive) {
-                statusText.innerHTML = `YAYINDA <span class="status-sep">•</span> <span class="status-viewers">${viewerLabel || "0"}</span>`;
+                currentStreamViewers = viewerLabel || "0";
+                currentStreamStartMs = startMs;
+                startUptimeInterval();
                 statusBox.setAttribute("tabindex", "0");
                 statusBox.setAttribute("aria-disabled", "false");
                 statusBox.setAttribute("title", "Yayına git");
             } else {
+                stopUptimeInterval();
                 statusText.textContent = "ÇEVRİMDIŞI";
                 statusBox.setAttribute("tabindex", "-1");
                 statusBox.setAttribute("aria-disabled", "true");
@@ -3362,35 +3526,71 @@
             }
         }
 
+        function applyAvatarUrl(url) {
+            if (!url || typeof url !== "string") return;
+            const cleanUrl = url.trim();
+            if (!cleanUrl) return;
+
+            kickAvatar.onerror = () => {
+                kickAvatar.style.display = "none";
+                avatarFallback.style.display = "flex";
+            };
+            kickAvatar.onload = () => {
+                kickAvatar.style.display = "block";
+                avatarFallback.style.display = "none";
+            };
+            kickAvatar.src = cleanUrl;
+        }
+
         async function getChannelData() {
             try {
-                const response = await fetchWithTimeout(`https://kick.com/api/v2/channels/${channel}`, 3500);
-                if (!response.ok) throw new Error("Channel data unavailable");
-                const data = await response.json();
+                const data = await fetchKickJson(`/api/v2/channels/${channel}`);
+                if (!data) {
+                    followerCount.textContent = "Bağlantı bekleniyor";
+                    return null;
+                }
+
                 const channelInfo = data.data ?? data;
 
-                const count = Number(channelInfo.followers_count ?? channelInfo.follower_count);
+                const count = Number(
+                    channelInfo.followers_count
+                    ?? channelInfo.follower_count
+                    ?? channelInfo.followersCount
+                );
                 if (Number.isFinite(count)) {
                     followerCount.textContent = count.toLocaleString("tr-TR");
                 } else {
                     followerCount.textContent = "Aktif";
                 }
 
-                const profilePic = channelInfo.user?.profile_pic || channelInfo.profile_pic;
-                if (profilePic) {
-                    kickAvatar.src = profilePic;
-                    kickAvatar.onload = () => {
-                        kickAvatar.style.display = "block";
-                        avatarFallback.style.display = "none";
-                    };
-                }
-            } catch (error) {
+                const profilePic = channelInfo.user?.profile_pic
+                    || channelInfo.user?.profilePic
+                    || channelInfo.user?.avatar_url
+                    || channelInfo.profile_pic
+                    || channelInfo.avatar_url
+                    || channelInfo.avatar
+                    || "";
+                applyAvatarUrl(profilePic);
+
+                return channelInfo;
+            } catch (_) {
                 followerCount.textContent = "Bağlantı bekleniyor";
+                return null;
             }
         }
 
-        checkStream();
-        getChannelData();
-        loadChannelClips();
-        setInterval(checkStream, 60000);
-        setInterval(getChannelData, 300000);
+        async function syncAllKickData() {
+            const channelInfo = await getChannelData();
+            await checkStream(channelInfo);
+            await loadChannelClips();
+        }
+
+        syncAllKickData();
+        setInterval(() => {
+            getChannelData().then((info) => checkStream(info));
+        }, 60000);
+        setInterval(loadChannelClips, 300000);
+    </script>
+
+</body>
+</html>
