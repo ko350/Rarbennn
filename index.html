@@ -63,7 +63,6 @@
             position: relative;
         }
 
-        /* Telefon cihazlarda ağır animasyonları kaldır, pembe-mor derinliği ve kontrastı koru */
         body.is-mobile-device {
             padding: 28px 14px;
             background:
@@ -167,7 +166,6 @@
             100% { transform: translate(4%, 3%) scale(1.10); }
         }
 
-        /* Arkada Kalacak Pembe-Beyaz-Mor Monitör Glitch Çizgileri */
         .crt-glitch-bg {
             position: fixed;
             inset: 0;
@@ -337,7 +335,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* YouTube API Player Yuvası */
         .yt-player-host {
             position: fixed;
             width: 64px;
@@ -384,7 +381,6 @@
                 inset 0 -1px 0 rgba(192, 132, 252, 0.22);
         }
 
-        /* Kart İçi İnce Siber Izgara & Üst Işık Çizgisi */
         .container::after {
             content: "";
             position: absolute;
@@ -422,7 +418,6 @@
                 inset 0 0 62px rgba(255, 165, 218, 0.22);
         }
 
-        /* Çift Katmanlı Pembe + Mor Neon Işık Katmanı */
         .container::before {
             content: "";
             position: absolute;
@@ -628,7 +623,6 @@
             justify-content: center;
         }
 
-        /* Avatar yanlarında ince siber çizgiler */
         .avatar-wrapper::before,
         .avatar-wrapper::after {
             content: "";
@@ -644,13 +638,8 @@
             pointer-events: none;
         }
 
-        .avatar-wrapper::before {
-            left: -14px;
-        }
-
-        .avatar-wrapper::after {
-            right: -14px;
-        }
+        .avatar-wrapper::before { left: -14px; }
+        .avatar-wrapper::after { right: -14px; }
 
         .avatar-spin-ring {
             position: absolute;
@@ -734,9 +723,7 @@
             z-index: 2;
         }
 
-        .avatar-core span {
-            color: var(--pink);
-        }
+        .avatar-core span { color: var(--pink); }
 
         .avatar-core img {
             width: 100%;
@@ -866,6 +853,163 @@
             background: linear-gradient(90deg, transparent, rgba(255, 139, 196, 0.48), transparent);
         }
 
+        /* KICK KLİPLER VİTRİNİ (EN ÇOK İZLENEN & SON KLİP) */
+        .clips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .clip-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            width: 100%;
+            border-radius: 16px;
+            background: linear-gradient(155deg, rgba(64, 20, 62, 0.94), rgba(22, 9, 28, 0.97) 64%, rgba(13, 5, 18, 0.99));
+            border: 1px solid rgba(255, 139, 196, 0.36);
+            box-shadow:
+                0 10px 24px rgba(5, 2, 10, 0.58),
+                0 4px 0 rgba(13, 4, 18, 0.92),
+                inset 0 1.5px 0 rgba(255, 218, 242, 0.22);
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .clip-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 185, 230, 0.92);
+            box-shadow:
+                0 16px 34px rgba(255, 79, 163, 0.34),
+                0 6px 0 rgba(13, 4, 18, 0.92),
+                inset 0 1.5px 0 rgba(255, 232, 248, 0.35);
+        }
+
+        .clip-card:active,
+        .clip-card.is-pressed {
+            transform: translateY(2px) scale(0.976);
+            border-color: rgba(255, 200, 236, 0.98);
+        }
+
+        .clip-thumb-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255, 79, 163, 0.35), transparent 60%),
+                linear-gradient(135deg, #2a1030, #110616);
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 139, 196, 0.24);
+        }
+
+        .clip-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            transition: transform 0.35s ease;
+        }
+
+        .clip-card:hover .clip-thumb-box img {
+            transform: scale(1.05);
+        }
+
+        .clip-thumb-shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 4, 14, 0.18) 0%, rgba(10, 4, 14, 0.72) 100%);
+            pointer-events: none;
+        }
+
+        .clip-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 2;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: rgba(20, 7, 24, 0.85);
+            border: 1px solid rgba(255, 139, 196, 0.55);
+            backdrop-filter: blur(8px);
+        }
+
+        .clip-card.top-clip .clip-tag {
+            background: linear-gradient(135deg, rgba(255, 79, 163, 0.88), rgba(168, 85, 247, 0.82));
+            border-color: rgba(255, 220, 242, 0.85);
+        }
+
+        .clip-play-pill {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            z-index: 2;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: rgba(255, 79, 163, 0.92);
+            color: #100812;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 16px rgba(255, 79, 163, 0.75);
+            transition: transform 0.22s ease, background 0.22s ease;
+        }
+
+        .clip-card:hover .clip-play-pill {
+            transform: scale(1.1);
+            background: #ffffff;
+        }
+
+        .clip-play-pill svg {
+            width: 13px;
+            height: 13px;
+            margin-left: 1px;
+        }
+
+        .clip-body {
+            padding: 11px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .clip-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff5fb;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 32px;
+        }
+
+        .clip-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--pink-soft);
+            letter-spacing: 0.4px;
+        }
+
+        .clip-views {
+            font-weight: 600;
+            color: var(--pink-light);
+        }
+
         .menu {
             display: flex;
             flex-direction: column;
@@ -903,7 +1047,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Düğme alt kenarında ince pembe-mor enerji çizgisi */
         .link-btn::after {
             content: "";
             position: absolute;
@@ -960,7 +1103,6 @@
             transform: translateX(115%);
         }
 
-        /* Basınca derinleşen ve yaylanan kaliteli basma animasyonu */
         .link-btn:active,
         .link-btn.is-pressed {
             transform: translateY(2px) scale(0.978);
@@ -999,17 +1141,9 @@
         }
 
         @keyframes rippleExpand {
-            0% {
-                transform: scale(0);
-                opacity: 0.95;
-            }
-            65% {
-                opacity: 0.55;
-            }
-            100% {
-                transform: scale(3.8);
-                opacity: 0;
-            }
+            0% { transform: scale(0); opacity: 0.95; }
+            65% { opacity: 0.55; }
+            100% { transform: scale(3.8); opacity: 0; }
         }
 
         .link-left {
@@ -1020,7 +1154,6 @@
             z-index: 1;
         }
 
-        /* Buton İkon Yuvası */
         .icon-slot {
             width: 36px;
             height: 36px;
@@ -1140,9 +1273,7 @@
             color: white;
         }
 
-        summary:active {
-            transform: scale(0.988);
-        }
+        summary:active { transform: scale(0.988); }
 
         summary:hover .arrow-badge {
             border-color: var(--pink);
@@ -1246,6 +1377,138 @@
             letter-spacing: 1.8px;
         }
 
+        /* KLİP OYNATICI PENCERESİ (MODAL) */
+        .clip-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 250;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(7, 2, 11, 0.86);
+            backdrop-filter: blur(18px);
+        }
+
+        .clip-modal.open {
+            display: flex;
+            animation: appear 0.25s ease;
+        }
+
+        .clip-modal-box {
+            width: 100%;
+            max-width: 720px;
+            border-radius: 24px;
+            background: rgba(23, 9, 28, 0.96);
+            border: 1px solid rgba(255, 139, 196, 0.52);
+            box-shadow:
+                0 28px 90px rgba(0, 0, 0, 0.88),
+                0 0 70px rgba(255, 79, 163, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+        }
+
+        .clip-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 18px;
+            border-bottom: 1px solid rgba(255, 139, 196, 0.22);
+        }
+
+        .clip-modal-title-wrap {
+            min-width: 0;
+        }
+
+        .clip-modal-badge {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: var(--pink-soft);
+            text-transform: uppercase;
+        }
+
+        .clip-modal-title {
+            margin-top: 2px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .clip-modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 139, 196, 0.38);
+            background: rgba(255, 79, 163, 0.14);
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .clip-modal-close:hover {
+            background: var(--pink);
+            color: #100812;
+        }
+
+        .clip-player-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #07020a;
+        }
+
+        .clip-player-stage video,
+        .clip-player-stage iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: #000000;
+        }
+
+        .clip-modal-foot {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 18px;
+            border-top: 1px solid rgba(255, 139, 196, 0.2);
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .clip-ext-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 79, 163, 0.28), rgba(192, 132, 252, 0.18));
+            border: 1px solid rgba(255, 139, 196, 0.55);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            transition: all 0.2s ease;
+        }
+
+        .clip-ext-link:hover {
+            background: var(--pink);
+            color: #100812;
+            border-color: var(--pink);
+        }
+
         @media(max-width: 450px) {
             body { padding: 28px 14px; }
             .bg-music-toggle {
@@ -1259,11 +1522,10 @@
                 padding: 30px 18px;
                 border-radius: 22px;
             }
-            .top-line {
-                margin-bottom: 22px;
-            }
-            .header {
-                padding-bottom: 28px;
+            .top-line { margin-bottom: 22px; }
+            .header { padding-bottom: 28px; }
+            .clips-grid {
+                grid-template-columns: 1fr;
             }
             .link-btn {
                 padding: 15px 15px;
@@ -1291,7 +1553,6 @@
         <span id="musicText">MÜZİK: KAPALI</span>
     </button>
 
-    <!-- Doğrudan Ses Oynatıcı + YouTube IFrame API Oynatıcı Yuvası -->
     <audio id="directAudio" preload="auto" loop crossorigin="anonymous"></audio>
     <div class="yt-player-host">
         <div id="ytApiMount"></div>
@@ -1321,7 +1582,6 @@
                         <span id="statusText">KONTROL EDİLİYOR...</span>
                     </div>
                 </div>
-                <!-- Canlı Yayında Kategori ve Yayın Başlığı -->
                 <div class="stream-meta-row" id="streamMetaRow">
                     <div id="streamCategory" class="stream-category">Kategori: Yükleniyor...</div>
                     <div id="streamTitlePill" class="stream-title-pill"></div>
@@ -1331,7 +1591,6 @@
 
         <header class="header">
             <div class="avatar-wrapper">
-                <!-- Dönen Neon Halka + Discord Tarzı Nabız Atan Pembe Çember -->
                 <div class="avatar-halo"></div>
                 <div class="avatar-spin-ring"></div>
                 <div class="avatar-ring"></div>
@@ -1351,6 +1610,53 @@
                 Her yayın yeni bir hikâye, her an kendi izini bırakır.
             </p>
         </header>
+
+        <!-- OTOMATİK ÇEKİLEN KICK KLİPLER -->
+        <div class="section-title">ÖNE ÇIKAN KLİPLER</div>
+
+        <section class="clips-grid" aria-label="Kick Klipleri">
+            <!-- EN ÇOK İZLENEN KLİP -->
+            <button type="button" class="clip-card top-clip" id="topClipBtn">
+                <div class="clip-thumb-box">
+                    <img id="topClipThumb" alt="En Çok İzlenen Klip">
+                    <div class="clip-thumb-shade"></div>
+                    <span class="clip-tag">EN ÇOK İZLENEN</span>
+                    <span class="clip-play-pill">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
+                    </span>
+                </div>
+                <div class="clip-body">
+                    <div class="clip-title" id="topClipTitle">Klip yükleniyor...</div>
+                    <div class="clip-meta">
+                        <span class="clip-views" id="topClipViews">Kontrol ediliyor</span>
+                        <span id="topClipDuration">KICK</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- SON KLİP -->
+            <button type="button" class="clip-card latest-clip" id="latestClipBtn">
+                <div class="clip-thumb-box">
+                    <img id="latestClipThumb" alt="Son Klip">
+                    <div class="clip-thumb-shade"></div>
+                    <span class="clip-tag">SON KLİP</span>
+                    <span class="clip-play-pill">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
+                    </span>
+                </div>
+                <div class="clip-body">
+                    <div class="clip-title" id="latestClipTitle">Klip yükleniyor...</div>
+                    <div class="clip-meta">
+                        <span class="clip-views" id="latestClipViews">Kontrol ediliyor</span>
+                        <span id="latestClipDate">KICK</span>
+                    </div>
+                </div>
+            </button>
+        </section>
 
         <div class="section-title">ANA BAĞLANTILAR</div>
 
@@ -1487,6 +1793,26 @@
 
     </main>
 
+    <!-- KLİP OYNATICI PENCERESİ (MODAL) -->
+    <div class="clip-modal" id="clipModal" role="dialog" aria-modal="true" aria-labelledby="clipModalTitle">
+        <div class="clip-modal-box">
+            <div class="clip-modal-head">
+                <div class="clip-modal-title-wrap">
+                    <div class="clip-modal-badge" id="clipModalBadge">KLİP</div>
+                    <div class="clip-modal-title" id="clipModalTitle">Yükleniyor...</div>
+                </div>
+                <button type="button" class="clip-modal-close" id="closeClipModal" aria-label="Kapat">✕</button>
+            </div>
+            <div class="clip-player-stage" id="clipPlayerStage"></div>
+            <div class="clip-modal-foot">
+                <span id="clipModalMeta">Kick Klipler</span>
+                <a href="https://kick.com/rarbennn/clips" target="_blank" rel="noopener noreferrer" class="clip-ext-link" id="clipExternalLink">
+                    KICK'TE AÇ ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- Metin Seçimi, Kopyalama ve Sağ Tık Engeli -->
     <script>
         (function protectContent() {
@@ -1589,7 +1915,7 @@
                 osc.stop(now + 0.12);
             }
 
-            const targets = document.querySelectorAll(".link-btn, .sub-btn, summary, .bg-music-toggle, #streamStatus");
+            const targets = document.querySelectorAll(".link-btn, .sub-btn, summary, .bg-music-toggle, #streamStatus, .clip-card, .clip-modal-close");
             targets.forEach((el) => {
                 el.addEventListener("pointerenter", () => {
                     if (el.id === "streamStatus" && !el.classList.contains("live")) return;
@@ -2429,7 +2755,7 @@
         }
     </script>
 
-    <!-- YouTube Müzik Oynatıcı (Eski Fon Müziği Kaldırıldı, YouTube Loop Aktif) -->
+    <!-- YouTube Müzik Oynatıcı -->
     <script>
         const directAudio = document.getElementById("directAudio");
         let isPlaying = false;
@@ -2610,10 +2936,11 @@
         });
     </script>
 
-    <!-- Kick Canlı Yayın, İzleyici Sayısı, Kategori, Yayın Başlığı, Takipçi, Gizli Yayın Yönlendirme, Basma Efekti ve 3D Kart Etkileşimi -->
+    <!-- Kick Canlı Yayın, Otomatik Klip Çekme (En Çok İzlenen & Son Klip), Takipçi ve 3D Kart Etkileşimi -->
     <script>
         const channel = "rarbennn";
         const liveStreamUrl = `https://kick.com/${channel}`;
+        const allClipsUrl = `https://kick.com/${channel}/clips`;
         const statusBox = document.getElementById("streamStatus");
         const statusText = document.getElementById("statusText");
         const streamMetaRow = document.getElementById("streamMetaRow");
@@ -2624,6 +2951,11 @@
         const avatarFallback = document.getElementById("avatarFallback");
         const tiltContainer = document.getElementById("tiltContainer");
         let isStreamLive = false;
+
+        let loadedClips = {
+            top: null,
+            latest: null
+        };
 
         function goToLiveStream() {
             if (!isStreamLive) return;
@@ -2639,7 +2971,7 @@
             }
         });
 
-        function fetchWithTimeout(url, timeoutMs = 3500) {
+        function fetchWithTimeout(url, timeoutMs = 4500) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             return fetch(url, { cache: "no-store", signal: controller.signal })
@@ -2672,7 +3004,7 @@
             setTimeout(() => flash.remove(), 450);
         }
 
-        document.querySelectorAll(".link-btn, .sub-btn").forEach((btn) => {
+        document.querySelectorAll(".link-btn, .sub-btn, .clip-card").forEach((btn) => {
             btn.addEventListener("pointerdown", (e) => {
                 triggerPressFx(btn, e.clientX, e.clientY);
             });
@@ -2761,6 +3093,199 @@
                 pulseMobileCardGlow(t ? t.clientX : undefined, t ? t.clientY : undefined);
             }, { passive: true });
         }
+
+        function formatClipDuration(seconds) {
+            const total = Math.max(0, Math.floor(Number(seconds) || 0));
+            if (!total) return "KLİP";
+            const mins = Math.floor(total / 60);
+            const secs = String(total % 60).padStart(2, "0");
+            return `${mins}:${secs}`;
+        }
+
+        function formatClipRelativeDate(isoString) {
+            if (!isoString) return "YENİ";
+            const ts = Date.parse(isoString);
+            if (!Number.isFinite(ts)) return "YENİ";
+            const diffHours = Math.max(1, Math.floor((Date.now() - ts) / 3600000));
+            if (diffHours < 24) return `${diffHours} sa önce`;
+            const diffDays = Math.floor(diffHours / 24);
+            if (diffDays < 30) return `${diffDays} gün önce`;
+            return new Date(ts).toLocaleDateString("tr-TR", { day: "2-digit", month: "short" });
+        }
+
+        function normalizeClipItem(raw) {
+            if (!raw || typeof raw !== "object") return null;
+            const id = raw.id || raw.clip_id || "";
+            const title = (raw.title || "İsimsiz Klip").trim();
+            const views = Number(raw.view_count ?? raw.views ?? 0) || 0;
+            const createdAt = raw.created_at || raw.started_at || "";
+            const duration = raw.duration || 0;
+            const thumb = raw.thumbnail_url || raw.thumbnail || raw.clip_thumbnail || "";
+            const videoUrl = raw.clip_url || raw.video_url || raw.playback_url || "";
+            const pageUrl = raw.url
+                || (id ? `https://kick.com/${channel}/clips/${id}` : allClipsUrl);
+
+            return {
+                id,
+                title,
+                views,
+                createdAt,
+                duration,
+                thumb,
+                videoUrl,
+                pageUrl
+            };
+        }
+
+        function extractClipsArray(payload) {
+            if (!payload) return [];
+            if (Array.isArray(payload)) return payload;
+            if (Array.isArray(payload.clips)) return payload.clips;
+            if (payload.data) {
+                if (Array.isArray(payload.data)) return payload.data;
+                if (Array.isArray(payload.data.clips)) return payload.data.clips;
+                if (Array.isArray(payload.data.data)) return payload.data.data;
+            }
+            return [];
+        }
+
+        function applyClipCard(type, clip) {
+            const titleEl = document.getElementById(type === "top" ? "topClipTitle" : "latestClipTitle");
+            const viewsEl = document.getElementById(type === "top" ? "topClipViews" : "latestClipViews");
+            const thumbEl = document.getElementById(type === "top" ? "topClipThumb" : "latestClipThumb");
+            const extraEl = document.getElementById(type === "top" ? "topClipDuration" : "latestClipDate");
+
+            if (!clip) {
+                titleEl.textContent = "Tüm Kick Kliplerini Gör";
+                viewsEl.textContent = "Klip sayfasını aç";
+                extraEl.textContent = "KICK ↗";
+                return;
+            }
+
+            titleEl.textContent = clip.title;
+            viewsEl.textContent = `${clip.views.toLocaleString("tr-TR")} izlenme`;
+            extraEl.textContent = type === "top"
+                ? formatClipDuration(clip.duration)
+                : formatClipRelativeDate(clip.createdAt);
+
+            if (clip.thumb) {
+                thumbEl.src = clip.thumb;
+                thumbEl.onload = () => {
+                    thumbEl.style.display = "block";
+                };
+            }
+        }
+
+        async function loadChannelClips() {
+            const endpoints = [
+                `https://kick.com/api/v2/channels/${channel}/clips?sort=view&time=all`,
+                `https://kick.com/api/v2/channels/${channel}/clips`
+            ];
+
+            let collected = [];
+
+            for (const url of endpoints) {
+                try {
+                    const res = await fetchWithTimeout(url, 4500);
+                    if (!res.ok) continue;
+                    const json = await res.json();
+                    const list = extractClipsArray(json).map(normalizeClipItem).filter(Boolean);
+                    if (list.length) {
+                        collected = collected.concat(list);
+                    }
+                } catch (_) {}
+            }
+
+            if (!collected.length) {
+                loadedClips.top = null;
+                loadedClips.latest = null;
+                applyClipCard("top", null);
+                applyClipCard("latest", null);
+                return;
+            }
+
+            const uniqueMap = new Map();
+            collected.forEach((item) => {
+                const key = item.id || `${item.title}-${item.createdAt}`;
+                if (!uniqueMap.has(key)) {
+                    uniqueMap.set(key, item);
+                }
+            });
+
+            const uniqueClips = Array.from(uniqueMap.values());
+
+            const byViews = [...uniqueClips].sort((a, b) => b.views - a.views);
+            const byDate = [...uniqueClips].sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
+
+            loadedClips.top = byViews[0] || null;
+            loadedClips.latest = byDate[0] || null;
+
+            applyClipCard("top", loadedClips.top);
+            applyClipCard("latest", loadedClips.latest);
+        }
+
+        const clipModal = document.getElementById("clipModal");
+        const clipPlayerStage = document.getElementById("clipPlayerStage");
+        const clipModalBadge = document.getElementById("clipModalBadge");
+        const clipModalTitle = document.getElementById("clipModalTitle");
+        const clipModalMeta = document.getElementById("clipModalMeta");
+        const clipExternalLink = document.getElementById("clipExternalLink");
+
+        function closeClipModal() {
+            clipModal.classList.remove("open");
+            clipPlayerStage.innerHTML = "";
+        }
+
+        function openClipModal(type) {
+            const clip = loadedClips[type];
+            if (!clip) {
+                window.open(allClipsUrl, "_blank", "noopener,noreferrer");
+                return;
+            }
+
+            if (typeof isPlaying !== "undefined" && isPlaying) {
+                toggleMusic();
+            }
+
+            clipModalBadge.textContent = type === "top" ? "EN ÇOK İZLENEN KLİP" : "SON KLİP";
+            clipModalTitle.textContent = clip.title;
+            clipModalMeta.textContent = `${clip.views.toLocaleString("tr-TR")} izlenme • ${formatClipRelativeDate(clip.createdAt)}`;
+            clipExternalLink.href = clip.pageUrl || allClipsUrl;
+
+            clipPlayerStage.innerHTML = "";
+
+            if (clip.videoUrl && /\.(mp4|webm)(\?|$)/i.test(clip.videoUrl)) {
+                const video = document.createElement("video");
+                video.src = clip.videoUrl;
+                video.controls = true;
+                video.autoplay = true;
+                video.playsInline = true;
+                if (clip.thumb) video.poster = clip.thumb;
+                clipPlayerStage.appendChild(video);
+            } else {
+                const iframe = document.createElement("iframe");
+                iframe.src = clip.pageUrl || allClipsUrl;
+                iframe.allow = "autoplay; fullscreen; picture-in-picture";
+                iframe.allowFullscreen = true;
+                clipPlayerStage.appendChild(iframe);
+            }
+
+            clipModal.classList.add("open");
+        }
+
+        document.getElementById("topClipBtn").addEventListener("click", () => openClipModal("top"));
+        document.getElementById("latestClipBtn").addEventListener("click", () => openClipModal("latest"));
+        document.getElementById("closeClipModal").addEventListener("click", closeClipModal);
+
+        clipModal.addEventListener("click", (e) => {
+            if (e.target === clipModal) closeClipModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && clipModal.classList.contains("open")) {
+                closeClipModal();
+            }
+        });
 
         async function checkStream() {
             try {
@@ -2851,8 +3376,10 @@
 
         checkStream();
         getChannelData();
+        loadChannelClips();
         setInterval(checkStream, 60000);
         setInterval(getChannelData, 300000);
+        setInterval(loadChannelClips, 300000);
     </script>
 
 </body>
