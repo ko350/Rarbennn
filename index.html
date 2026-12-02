@@ -344,7 +344,6 @@
             overflow: hidden;
         }
 
-        /* Anakart (Ana Kart) sabit: tilt hareketi yok */
         .container {
             width: 100%;
             max-width: 560px;
@@ -1158,7 +1157,6 @@
             padding: 2px 2px 0;
         }
 
-        /* Alt alta ve tam geniş klipler */
         .clips-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -1327,6 +1325,11 @@
             color: #a389a0;
             font-size: 10px;
             letter-spacing: 1.8px;
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: default;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .clip-modal {
@@ -1413,6 +1416,7 @@
         .clip-player-stage {
             position: relative;
             width: 100%;
+            min-height: 240px;
             aspect-ratio: 16 / 9;
             background: #07020a;
             display: flex;
@@ -1429,12 +1433,23 @@
         }
 
         .clip-video-notice {
-            padding: 20px;
+            padding: 24px 20px;
             text-align: center;
             color: var(--muted);
-            font-size: 12px;
-            line-height: 1.7;
-            max-width: 440px;
+            font-size: 12.5px;
+            line-height: 1.75;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .clip-fallback-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
         }
 
         .clip-modal-foot {
@@ -1469,6 +1484,105 @@
             background: var(--pink);
             color: #100812;
             border-color: var(--pink);
+        }
+
+        .dev-secret-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(7, 2, 11, 0.88);
+            backdrop-filter: blur(18px);
+        }
+
+        .dev-secret-modal.open {
+            display: flex;
+            animation: appear 0.22s ease;
+        }
+
+        .dev-secret-box {
+            width: 100%;
+            max-width: 440px;
+            border-radius: 22px;
+            background: rgba(24, 9, 29, 0.97);
+            border: 1px solid rgba(255, 79, 163, 0.65);
+            box-shadow:
+                0 28px 80px rgba(0, 0, 0, 0.9),
+                0 0 60px rgba(255, 79, 163, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+        }
+
+        .dev-secret-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 18px;
+            border-bottom: 1px solid rgba(255, 139, 196, 0.22);
+        }
+
+        .dev-secret-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .dev-secret-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dev-stat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 139, 196, 0.24);
+            font-size: 12px;
+        }
+
+        .dev-stat-label {
+            color: var(--muted);
+        }
+
+        .dev-stat-value {
+            color: #ffffff;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .dev-repo-link {
+            color: var(--pink-light);
+            text-decoration: none;
+            font-weight: 700;
+            word-break: break-all;
+        }
+
+        .dev-repo-link:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .dev-commit-msg {
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: rgba(255, 79, 163, 0.08);
+            border: 1px solid rgba(255, 139, 196, 0.26);
+            font-size: 11.5px;
+            color: var(--pink-light);
+            line-height: 1.5;
+            word-break: break-word;
         }
 
         @media(max-width: 450px) {
@@ -1688,7 +1802,6 @@
             <div class="sub-links">
                 <div class="sub-section-label">KICK KLİPLER</div>
                 <div class="clips-grid">
-                    <!-- EN ÇOK İZLENEN KLİP -->
                     <button type="button" class="clip-card top-clip" id="topClipBtn">
                         <div class="clip-thumb-box">
                             <img id="topClipThumb" alt="En Çok İzlenen Klip" referrerpolicy="no-referrer">
@@ -1709,7 +1822,6 @@
                         </div>
                     </button>
 
-                    <!-- SON KLİP -->
                     <button type="button" class="clip-card latest-clip" id="latestClipBtn">
                         <div class="clip-thumb-box">
                             <img id="latestClipThumb" alt="Son Klip" referrerpolicy="no-referrer">
@@ -1735,14 +1847,13 @@
 
         <footer class="footer">
             <div class="footer-brand">RaRBennn</div>
-            <div class="footer-text">
+            <div class="footer-text" id="secretDevTrigger" title="">
                 MADEBYKOCGURBUZ // 2026
             </div>
         </footer>
 
     </main>
 
-    <!-- VİDEO KLİP OYNATICI PENCERESİ (SADECE VIDEO) -->
     <div class="clip-modal" id="clipModal" role="dialog" aria-modal="true" aria-labelledby="clipModalTitle">
         <div class="clip-modal-box">
             <div class="clip-modal-head">
@@ -1762,7 +1873,30 @@
         </div>
     </div>
 
-    <!-- Metin Seçimi, Kopyalama ve Sağ Tık Engeli -->
+    <div class="dev-secret-modal" id="devSecretModal" role="dialog" aria-modal="true" aria-labelledby="devSecretTitle">
+        <div class="dev-secret-box">
+            <div class="dev-secret-head">
+                <div class="dev-secret-title" id="devSecretTitle">DEV // GITHUB TELEMETRİ</div>
+                <button type="button" class="clip-modal-close" id="closeDevSecretModal" aria-label="Kapat">✕</button>
+            </div>
+            <div class="dev-secret-body">
+                <div class="dev-stat-row">
+                    <span class="dev-stat-label">Depo Linki</span>
+                    <a class="dev-repo-link" id="devRepoLink" href="https://github.com/ko350/Rarbennn" target="_blank" rel="noopener noreferrer">github.com/ko350/Rarbennn</a>
+                </div>
+                <div class="dev-stat-row">
+                    <span class="dev-stat-label">Toplam Güncelleme</span>
+                    <span class="dev-stat-value" id="devUpdateCount">Yükleniyor...</span>
+                </div>
+                <div class="dev-stat-row">
+                    <span class="dev-stat-label">Son Güncelleme</span>
+                    <span class="dev-stat-value" id="devLastUpdate">Yükleniyor...</span>
+                </div>
+                <div class="dev-commit-msg" id="devLastCommitMsg">Son commit bilgisi bekleniyor...</div>
+            </div>
+        </div>
+    </div>
+
     <script>
         (function protectContent() {
             ["copy", "cut", "contextmenu", "selectstart", "dragstart"].forEach((eventName) => {
@@ -1773,7 +1907,6 @@
         })();
     </script>
 
-    <!-- Her Daim Çalışan Siber Hover & Tıklama Ses Efektleri (Web Audio API) -->
     <script>
         (function initAlwaysUiSfx() {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1864,7 +1997,7 @@
                 osc.stop(now + 0.12);
             }
 
-            const targets = document.querySelectorAll(".link-btn, summary, .bg-music-toggle, #streamStatus, .clip-card, .clip-modal-close");
+            const targets = document.querySelectorAll(".link-btn, summary, .bg-music-toggle, #streamStatus, .clip-card, .clip-modal-close, #closeDevSecretModal");
             targets.forEach((el) => {
                 el.addEventListener("pointerenter", () => {
                     if (el.id === "streamStatus" && !el.classList.contains("live")) return;
@@ -1878,7 +2011,6 @@
         })();
     </script>
 
-    <!-- Fotogerçekçi Optik Cam Damlaları, Hareket Bulanıklı Sağanak ve Hacimsel Pembe Şimşek (Sadece PC) -->
     <script>
         const DIRECT_AUDIO_URL = "";
         const DEFAULT_YOUTUBE_URL = "https://youtu.be/gD3SqwOJ9Sc?si=7xVev-QNveAajMo8";
@@ -2704,7 +2836,6 @@
         }
     </script>
 
-    <!-- YouTube Müzik Oynatıcı -->
     <script>
         const directAudio = document.getElementById("directAudio");
         let isPlaying = false;
@@ -2885,7 +3016,172 @@
         });
     </script>
 
-    <!-- Kick Canlı Yayın, Süre, Başlık, Profil Resmi & Klipler (Proxy Destekli Sağlam API Katmanı) -->
+    <script>
+        (function initSecretDevPanel() {
+            const DEV_GITHUB_REPO_URL = "https://github.com/ko350/Rarbennn";
+
+            function parseRepoFromUrl(repoUrl) {
+                try {
+                    const parsed = new URL(repoUrl);
+                    const parts = parsed.pathname.split("/").filter(Boolean);
+                    return {
+                        owner: parts[0] || "ko350",
+                        repo: parts[1] || "Rarbennn",
+                        cleanUrl: `https://github.com/${parts[0] || "ko350"}/${parts[1] || "Rarbennn"}`
+                    };
+                } catch (_) {
+                    return {
+                        owner: "ko350",
+                        repo: "Rarbennn",
+                        cleanUrl: "https://github.com/ko350/Rarbennn"
+                    };
+                }
+            }
+
+            const { owner: GITHUB_OWNER, repo: GITHUB_REPO, cleanUrl: GITHUB_REPO_URL } = parseRepoFromUrl(DEV_GITHUB_REPO_URL);
+
+            const REQUIRED_TAPS = 10;
+            const TAP_WINDOW_MS = 3500;
+
+            const triggerEl = document.getElementById("secretDevTrigger");
+            const devModal = document.getElementById("devSecretModal");
+            const closeDevBtn = document.getElementById("closeDevSecretModal");
+            const repoLinkEl = document.getElementById("devRepoLink");
+            const updateCountEl = document.getElementById("devUpdateCount");
+            const lastUpdateEl = document.getElementById("devLastUpdate");
+            const commitMsgEl = document.getElementById("devLastCommitMsg");
+
+            let tapTimestamps = [];
+            let githubCache = null;
+
+            function parseTotalCommitsFromLinkHeader(linkHeader) {
+                if (!linkHeader) return null;
+                const match = linkHeader.match(/[?&]page=(\d+)>;\s*rel="last"/i);
+                if (match && match[1]) {
+                    const num = Number(match[1]);
+                    return Number.isFinite(num) && num > 0 ? num : null;
+                }
+                return null;
+            }
+
+            async function fetchGitHubStats() {
+                if (repoLinkEl) {
+                    repoLinkEl.href = GITHUB_REPO_URL;
+                    repoLinkEl.textContent = `github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
+                }
+                updateCountEl.textContent = "Yükleniyor...";
+                lastUpdateEl.textContent = "Yükleniyor...";
+                commitMsgEl.textContent = "GitHub commit geçmişi kontrol ediliyor...";
+
+                try {
+                    const commitsUrl = `https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/commits?per_page=1`;
+                    const res = await fetch(commitsUrl, {
+                        cache: "no-store",
+                        headers: { "Accept": "application/vnd.github+json" }
+                    });
+
+                    if (!res.ok) {
+                        throw new Error(`HTTP ${res.status}`);
+                    }
+
+                    const commits = await res.json();
+                    if (!Array.isArray(commits) || !commits.length) {
+                        updateCountEl.textContent = "0";
+                        lastUpdateEl.textContent = "Kayıt yok";
+                        commitMsgEl.textContent = "Depoda commit bulunamadı.";
+                        return;
+                    }
+
+                    const latestCommit = commits[0];
+                    const rawDate = latestCommit.commit?.author?.date || latestCommit.commit?.committer?.date || "";
+                    const parsedDate = rawDate ? new Date(rawDate) : null;
+                    const formattedDate = parsedDate && Number.isFinite(parsedDate.getTime())
+                        ? parsedDate.toLocaleString("tr-TR", {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit"
+                        })
+                        : "Bilinmiyor";
+
+                    let totalCount = parseTotalCommitsFromLinkHeader(res.headers.get("Link"));
+
+                    if (!totalCount) {
+                        const listRes = await fetch(
+                            `https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/commits?per_page=100`,
+                            { cache: "no-store", headers: { "Accept": "application/vnd.github+json" } }
+                        );
+                        if (listRes.ok) {
+                            const listData = await listRes.json();
+                            if (Array.isArray(listData)) {
+                                totalCount = listData.length >= 100 ? "100+" : String(listData.length);
+                            }
+                        }
+                    }
+
+                    githubCache = {
+                        totalText: totalCount ? `${totalCount} güncelleme` : "Bilinmiyor",
+                        lastUpdateText: formattedDate,
+                        message: latestCommit.commit?.message || "Mesaj yok"
+                    };
+
+                    updateCountEl.textContent = githubCache.totalText;
+                    lastUpdateEl.textContent = githubCache.lastUpdateText;
+                    commitMsgEl.textContent = `Son Commit: ${githubCache.message}`;
+                } catch (_) {
+                    updateCountEl.textContent = "Erişilemedi";
+                    lastUpdateEl.textContent = "Bağlantı hatası";
+                    commitMsgEl.textContent = "GitHub API yanıt vermedi veya repo gizli/hatalı olabilir.";
+                }
+            }
+
+            function openSecretDevPanel() {
+                devModal.classList.add("open");
+                if (githubCache) {
+                    updateCountEl.textContent = githubCache.totalText;
+                    lastUpdateEl.textContent = githubCache.lastUpdateText;
+                    commitMsgEl.textContent = `Son Commit: ${githubCache.message}`;
+                }
+                fetchGitHubStats();
+            }
+
+            function closeSecretDevPanel() {
+                devModal.classList.remove("open");
+            }
+
+            if (triggerEl) {
+                triggerEl.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const now = Date.now();
+                    tapTimestamps = tapTimestamps.filter((t) => now - t <= TAP_WINDOW_MS);
+                    tapTimestamps.push(now);
+
+                    if (tapTimestamps.length >= REQUIRED_TAPS) {
+                        tapTimestamps = [];
+                        openSecretDevPanel();
+                    }
+                });
+            }
+
+            if (closeDevBtn) {
+                closeDevBtn.addEventListener("click", closeSecretDevPanel);
+            }
+
+            if (devModal) {
+                devModal.addEventListener("click", (e) => {
+                    if (e.target === devModal) closeSecretDevPanel();
+                });
+            }
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && devModal && devModal.classList.contains("open")) {
+                    closeSecretDevPanel();
+                }
+            });
+        })();
+    </script>
+
     <script>
         const channel = "rarbennn";
         const liveStreamUrl = `https://kick.com/${channel}`;
@@ -3098,6 +3394,16 @@
             return new Date(ts).toLocaleDateString("tr-TR", { day: "2-digit", month: "short" });
         }
 
+        function buildClipFallbackUrl(clip) {
+            if (clip && typeof clip.pageUrl === "string" && clip.pageUrl.trim()) {
+                return clip.pageUrl.trim();
+            }
+            if (clip && clip.id) {
+                return `https://kick.com/${channel}/clips/${encodeURIComponent(String(clip.id))}`;
+            }
+            return allClipsUrl;
+        }
+
         function normalizeClipItem(raw) {
             if (!raw || typeof raw !== "object") return null;
             const id = raw.id || raw.clip_id || raw.uuid || "";
@@ -3155,8 +3461,8 @@
             const extraEl = document.getElementById(type === "top" ? "topClipDuration" : "latestClipDate");
 
             if (!clip) {
-                titleEl.textContent = "Klip Bulunamadı";
-                viewsEl.textContent = "Kick Klipler'e git";
+                titleEl.textContent = type === "top" ? "Kick Klipler (En Çok İzlenen)" : "Kick Klipler (Son Klipler)";
+                viewsEl.textContent = "Doğrudan Kick'te aç";
                 extraEl.textContent = "KICK ↗";
                 thumbEl.style.display = "none";
                 return;
@@ -3246,32 +3552,47 @@
             clipPlayerStage.innerHTML = "";
         }
 
-        function attachHlsIfNeeded(videoEl, streamUrl) {
+        function renderBackdoorFallbackUi(targetUrl, reasonText) {
+            const safeUrl = targetUrl || allClipsUrl;
+            clipPlayerStage.innerHTML = `
+                <div class="clip-video-notice">
+                    <div>${reasonText}</div>
+                    <div class="clip-fallback-actions">
+                        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="clip-ext-link">
+                            KLİBİ KICK'TE AÇ ↗
+                        </a>
+                        <a href="${allClipsUrl}" target="_blank" rel="noopener noreferrer" class="clip-ext-link">
+                            TÜM KLİPLER ↗
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachHlsIfNeeded(videoEl, streamUrl, fallbackUrl) {
             if (!/\.m3u8(\?|$)/i.test(streamUrl)) {
                 videoEl.src = streamUrl;
-                videoEl.play().catch(() => {});
+                videoEl.play().catch(() => {
+                    renderBackdoorFallbackUi(
+                        fallbackUrl,
+                        "Tarayıcı video akışını otomatik oynatmadı. Arka kapı üzerinden klibi doğrudan Kick'te açabilirsin."
+                    );
+                });
                 return;
             }
 
             if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
                 videoEl.src = streamUrl;
-                videoEl.play().catch(() => {});
-                return;
-            }
-
-            if (window.Hls && window.Hls.isSupported()) {
-                const hls = new window.Hls();
-                hls.loadSource(streamUrl);
-                hls.attachMedia(videoEl);
-                hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-                    videoEl.play().catch(() => {});
+                videoEl.play().catch(() => {
+                    renderBackdoorFallbackUi(
+                        fallbackUrl,
+                        "HLS akışı tarayıcıda oynatılamadı. Klibi doğrudan Kick üzerinde açmak için aşağıdaki arka kapı butonunu kullan."
+                    );
                 });
                 return;
             }
 
-            const hlsScript = document.createElement("script");
-            hlsScript.src = "https://cdn.jsdelivr.net/npm/hls.js@latest";
-            hlsScript.onload = () => {
+            const startHls = () => {
                 if (window.Hls && window.Hls.isSupported()) {
                     const hls = new window.Hls();
                     hls.loadSource(streamUrl);
@@ -3279,13 +3600,42 @@
                     hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
                         videoEl.play().catch(() => {});
                     });
+                    hls.on(window.Hls.Events.ERROR, (_, data) => {
+                        if (data && data.fatal) {
+                            renderBackdoorFallbackUi(
+                                fallbackUrl,
+                                "Canlı/HLS klip akışı tarayıcıda açılamadı. Klibi doğrudan Kick üzerinde açabilirsin."
+                            );
+                        }
+                    });
+                } else {
+                    renderBackdoorFallbackUi(
+                        fallbackUrl,
+                        "Tarayıcın bu video formatını desteklemiyor. Klibi doğrudan Kick'te açmak için arka kapıyı kullan."
+                    );
                 }
             };
-            document.head.appendChild(hlsScript);
+
+            if (window.Hls) {
+                startHls();
+            } else {
+                const hlsScript = document.createElement("script");
+                hlsScript.src = "https://cdn.jsdelivr.net/npm/hls.js@latest";
+                hlsScript.onload = startHls;
+                hlsScript.onerror = () => {
+                    renderBackdoorFallbackUi(
+                        fallbackUrl,
+                        "HLS oynatıcı yüklenemedi. Klibi doğrudan Kick üzerinde açmak için arka kapıyı kullan."
+                    );
+                };
+                document.head.appendChild(hlsScript);
+            }
         }
 
         function openClipModal(type) {
             const clip = loadedClips[type];
+            const fallbackUrl = buildClipFallbackUrl(clip);
+
             if (!clip) {
                 window.open(allClipsUrl, "_blank", "noopener,noreferrer");
                 return;
@@ -3298,7 +3648,7 @@
             clipModalBadge.textContent = type === "top" ? "EN ÇOK İZLENEN KLİP" : "SON KLİP";
             clipModalTitle.textContent = clip.title;
             clipModalMeta.textContent = `${clip.views.toLocaleString("tr-TR")} izlenme • ${formatClipRelativeDate(clip.createdAt)}`;
-            clipExternalLink.href = clip.pageUrl || allClipsUrl;
+            clipExternalLink.href = fallbackUrl;
             clipPlayerStage.innerHTML = "";
 
             if (clip.streamUrl) {
@@ -3309,14 +3659,32 @@
                 video.preload = "metadata";
                 if (clip.thumb) video.poster = clip.thumb;
 
-                video.addEventListener("error", () => {
-                    clipPlayerStage.innerHTML = `<div class="clip-video-notice">Doğrudan video akışı tarayıcı tarafından açılamadı. Klibi doğrudan Kick üzerinde izlemek için aşağıdaki <strong>KICK'TE AÇ</strong> butonunu kullanabilirsin.</div>`;
+                let fallbackTriggered = false;
+                const triggerStreamFallback = () => {
+                    if (fallbackTriggered) return;
+                    fallbackTriggered = true;
+                    renderBackdoorFallbackUi(
+                        fallbackUrl,
+                        "Bu klip tarayıcı içinde oynatılamadı (erişim veya akış kısıtlı). Arka kapı üzerinden klibi doğrudan Kick'te açabilirsin."
+                    );
+                };
+
+                video.addEventListener("error", triggerStreamFallback);
+                video.addEventListener("stalled", () => {
+                    setTimeout(() => {
+                        if (video.readyState === 0 && !video.currentSrc) {
+                            triggerStreamFallback();
+                        }
+                    }, 3200);
                 });
 
                 clipPlayerStage.appendChild(video);
-                attachHlsIfNeeded(video, clip.streamUrl);
+                attachHlsIfNeeded(video, clip.streamUrl, fallbackUrl);
             } else {
-                clipPlayerStage.innerHTML = `<div class="clip-video-notice">Bu klip için doğrudan video dosyası/akışı sağlanmadı; site ön izlemesi yerine klibi doğrudan Kick üzerinde açmak için aşağıdaki <strong>KICK'TE AÇ</strong> butonunu kullanabilirsin.</div>`;
+                renderBackdoorFallbackUi(
+                    fallbackUrl,
+                    "Bu klip için doğrudan video dosyası verilmedi; arka kapı üzerinden klibi doğrudan Kick'te açabilirsin."
+                );
             }
 
             clipModal.classList.add("open");
