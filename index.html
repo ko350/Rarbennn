@@ -1039,8 +1039,8 @@
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            background: rgba(7, 2, 11, 0.88);
+            padding: 16px;
+            background: rgba(7, 2, 11, 0.9);
             backdrop-filter: blur(18px);
         }
 
@@ -1056,9 +1056,9 @@
 
         .clip-modal-box {
             width: 100%;
-            max-width: 720px;
+            max-width: 760px;
             border-radius: 24px;
-            background: rgba(23, 9, 28, 0.96);
+            background: rgba(23, 9, 28, 0.97);
             border: 1px solid rgba(255, 139, 196, 0.52);
             box-shadow:
                 0 28px 90px rgba(0, 0, 0, 0.88),
@@ -1121,7 +1121,7 @@
         .clip-player-stage {
             position: relative;
             width: 100%;
-            min-height: 250px;
+            min-height: 260px;
             aspect-ratio: 16 / 9;
             background: #07020a;
             display: flex;
@@ -1129,8 +1129,7 @@
             justify-content: center;
         }
 
-        .clip-player-stage video,
-        .clip-player-stage iframe {
+        .clip-player-stage video {
             width: 100%;
             height: 100%;
             display: block;
@@ -1140,7 +1139,7 @@
         }
 
         .clip-video-notice {
-            padding: 22px 18px;
+            padding: 24px 20px;
             text-align: center;
             color: var(--muted);
             font-size: 12.5px;
@@ -1598,7 +1597,7 @@
             <div class="clip-modal-foot">
                 <span id="clipModalMeta">Kick Klipler</span>
                 <div class="clip-foot-actions">
-                    <button type="button" class="clip-mini-btn" id="footEmbedBtn">GÖMÜLÜ PENCERE</button>
+                    <button type="button" class="clip-mini-btn" id="footFullscreenBtn">TAM EKRAN</button>
                     <a href="https://kick.com/rarbennn/clips" target="_blank" rel="noopener noreferrer" class="clip-ext-link" id="clipExternalLink">
                         KICK'TE AÇ ↗
                     </a>
@@ -1731,7 +1730,7 @@
                 osc.stop(now + 0.12);
             }
 
-            const targets = document.querySelectorAll(".link-btn, summary, .bg-music-toggle, #streamStatus, .clip-card, .clip-modal-close, #closeDevSecretModal, #footEmbedBtn");
+            const targets = document.querySelectorAll(".link-btn, summary, .bg-music-toggle, #streamStatus, .clip-card, .clip-modal-close, #closeDevSecretModal, #footFullscreenBtn");
             targets.forEach((el) => {
                 el.addEventListener("pointerenter", () => {
                     if (el.id === "streamStatus" && !el.classList.contains("live")) return;
@@ -3203,8 +3202,41 @@
             return [];
         }
 
+        function belongsToTargetChannel(item) {
+            if (!item || typeof item !== "object") return false;
+            const target = channel.toLowerCase();
+            const ownerCandidates = [
+                item.channel?.slug,
+                item.channel?.username,
+                item.channel_slug,
+                item.channel_username,
+                item.broadcaster?.slug,
+                item.broadcaster?.username,
+                item.streamer?.slug,
+                item.streamer?.username,
+                item.user?.slug,
+                item.user?.username
+            ].filter((v) => typeof v === "string" && v.trim()).map((v) => v.trim().toLowerCase());
+
+            if (ownerCandidates.length) {
+                return ownerCandidates.includes(target);
+            }
+
+            const linkCandidates = [item.url, item.clip_page_url, item.share_url]
+                .filter((v) => typeof v === "string")
+                .map((v) => v.toLowerCase());
+
+            if (linkCandidates.length) {
+                return linkCandidates.some((u) => u.includes(`/${target}/clips/`) || u.includes(`kick.com/${target}`));
+            }
+
+            return true;
+        }
+
         function normalizeClipItem(item) {
             if (!item || typeof item !== "object") return null;
+            if (!belongsToTargetChannel(item)) return null;
+
             const id = String(item.id || item.clip_id || item.uuid || "").trim();
             const title = String(item.title || item.name || "Kick Klip").trim();
             const views = Number(item.view_count ?? item.views ?? item.viewCount ?? 0) || 0;
@@ -3233,7 +3265,7 @@
             const found = [];
             const seen = new Set();
 
-            const regex = new RegExp(`https?://kick\\.com/${channel}/clips/([A-Za-z0-9_-]+)|/clips/([A-Za-z0-9_-]+)`, "gi");
+            const regex = new RegExp(`https?://kick\\.com/${channel}/clips/([A-Za-z0-9_-]+)|/${channel}/clips/([A-Za-z0-9_-]+)`, "gi");
             let match;
             while ((match = regex.exec(unescaped)) !== null) {
                 const cid = (match[1] || match[2] || "").trim();
@@ -3242,7 +3274,7 @@
                     seen.add(cid);
                     found.push({
                         id: cid,
-                        title: sortTag === "top" ? "En Çok İzlenen Kick Klip" : "Son Kick Klip",
+                        title: sortTag === "top" ? "En Çok İzlenen Klip" : "Son Klip",
                         views: sortTag === "top" ? 1 : 0,
                         createdAt: sortTag === "latest" ? new Date().toISOString() : "",
                         duration: 0,
@@ -3278,7 +3310,7 @@
             const extraEl = document.getElementById(type === "top" ? "topClipDuration" : "latestClipDate");
 
             if (!clip) {
-                titleEl.textContent = type === "top" ? "En Çok İzlenen Kick Klip" : "Son Kick Klip";
+                titleEl.textContent = type === "top" ? "En Çok İzlenen Klip" : "Son Klip";
                 viewsEl.textContent = "Kick'te aç";
                 extraEl.textContent = type === "top" ? "TOP" : "YENİ";
                 thumbEl.style.display = "none";
@@ -3311,8 +3343,7 @@
 
             const apiPaths = [
                 `/api/v2/channels/${channel}/clips?sort=view&time=all`,
-                `/api/v2/channels/${channel}/clips?sort=date`,
-                `/api/v2/clips?channel=${channel}&sort=view`
+                `/api/v2/channels/${channel}/clips?sort=date`
             ];
 
             const jsonResults = await Promise.all(apiPaths.map((p) => fetchKickJson(p)));
@@ -3390,7 +3421,7 @@
         const clipModalTitle = document.getElementById("clipModalTitle");
         const clipModalMeta = document.getElementById("clipModalMeta");
         const clipExternalLink = document.getElementById("clipExternalLink");
-        const footEmbedBtn = document.getElementById("footEmbedBtn");
+        const footFullscreenBtn = document.getElementById("footFullscreenBtn");
 
         function closeClipModal() {
             const activeVideo = clipPlayerStage.querySelector("video");
@@ -3401,64 +3432,32 @@
                     activeVideo.load();
                 } catch (_) {}
             }
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            }
             clipModal.classList.remove("open");
             clipPlayerStage.innerHTML = "";
             activeModalClip = null;
         }
 
-        function buildEmbedUrl(targetUrl, fallbackUrl) {
-            const base = targetUrl || fallbackUrl || allClipsUrl;
-            try {
-                const parsed = new URL(base);
-                if (!parsed.searchParams.has("autoplay")) {
-                    parsed.searchParams.set("autoplay", "1");
-                }
-                return parsed.toString();
-            } catch (_) {
-                return base.includes("?") ? `${base}&autoplay=1` : `${base}?autoplay=1`;
+        function requestPlayerFullscreen() {
+            const video = clipPlayerStage.querySelector("video");
+            const target = video || clipPlayerStage;
+            if (!target) return;
+
+            if (video && typeof video.webkitEnterFullscreen === "function") {
+                try {
+                    video.webkitEnterFullscreen();
+                    return;
+                } catch (_) {}
+            }
+
+            if (typeof target.requestFullscreen === "function") {
+                target.requestFullscreen().catch(() => {});
             }
         }
 
-        function renderEmbedIframeUi(targetUrl, fallbackUrl, streamUrl = "") {
-            const safeUrl = targetUrl || fallbackUrl || allClipsUrl;
-            const embedUrl = buildEmbedUrl(safeUrl, fallbackUrl);
-
-            clipPlayerStage.innerHTML = `
-                <iframe src="${embedUrl}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="no-referrer"></iframe>
-            `;
-
-            const iframe = clipPlayerStage.querySelector("iframe");
-            let settled = false;
-
-            const watchdog = setTimeout(() => {
-                if (!settled) {
-                    settled = true;
-                    renderBackdoorFallbackUi(
-                        safeUrl,
-                        "Akış bağlantısı bulunamadı veya gömülü pencere engellendi. Klibi doğrudan Kick üzerinde açabilirsin.",
-                        streamUrl
-                    );
-                }
-            }, 4500);
-
-            if (iframe) {
-                iframe.addEventListener("load", () => {
-                    settled = true;
-                    clearTimeout(watchdog);
-                });
-                iframe.addEventListener("error", () => {
-                    settled = true;
-                    clearTimeout(watchdog);
-                    renderBackdoorFallbackUi(
-                        safeUrl,
-                        "Gömülü oynatıcı bu tarayıcıda açılamadı. Klibi Kick üzerinden açabilirsin.",
-                        streamUrl
-                    );
-                });
-            }
-        }
-
-        function renderBackdoorFallbackUi(targetUrl, reasonText, streamUrl = "") {
+        function renderDirectKickActionUi(targetUrl, reasonText, streamUrl = "") {
             const safeUrl = targetUrl || allClipsUrl;
             const directBtn = streamUrl
                 ? `<button type="button" class="clip-mini-btn" id="retryDirectStreamBtn">VİDEOYU TEKRAR DENE</button>`
@@ -3470,7 +3469,7 @@
                     <div class="clip-fallback-actions">
                         ${directBtn}
                         <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="clip-ext-link">
-                            KLİBİ AÇ ↗
+                            KLİBİ KICK'TE AÇ ↗
                         </a>
                         <a href="${allClipsUrl}" target="_blank" rel="noopener noreferrer" class="clip-ext-link">
                             TÜM KLİPLER ↗
@@ -3544,7 +3543,11 @@
         function playStreamWithCascade(candidates, fallbackUrl, rawStreamUrl = "") {
             const list = Array.from(new Set((candidates || []).filter(Boolean)));
             if (!list.length) {
-                renderEmbedIframeUi(fallbackUrl, fallbackUrl, rawStreamUrl);
+                renderDirectKickActionUi(
+                    fallbackUrl,
+                    "Bu klip için doğrudan video akışı bulunamadı. Site içinde gömme yerine klibi yeni sekmede açabilirsin.",
+                    rawStreamUrl
+                );
                 return;
             }
 
@@ -3552,7 +3555,11 @@
 
             function attemptNext() {
                 if (index >= list.length) {
-                    renderEmbedIframeUi(fallbackUrl, fallbackUrl, rawStreamUrl);
+                    renderDirectKickActionUi(
+                        fallbackUrl,
+                        "Video akışı tarayıcıda oynatılamadı. Klibi yeni sekmede Kick üzerinde açabilirsin.",
+                        rawStreamUrl
+                    );
                     return;
                 }
 
@@ -3602,7 +3609,7 @@
                 }
 
                 clipModalBadge.textContent = type === "top" ? "EN ÇOK İZLENEN KLİP" : "SON KLİP";
-                clipModalTitle.textContent = clip ? clip.title : (type === "top" ? "En Çok İzlenen Kick Klip" : "Son Kick Klip");
+                clipModalTitle.textContent = clip ? clip.title : (type === "top" ? "En Çok İzlenen Klip" : "Son Klip");
                 clipModalMeta.textContent = clip && clip.views > 0
                     ? `${clip.views.toLocaleString("tr-TR")} izlenme • ${formatClipRelativeDate(clip.createdAt)}`
                     : "Kick Klip Oynatıcı";
@@ -3619,19 +3626,24 @@
                 if (resolvedUrl) {
                     playStreamWithCascade([resolvedUrl], fallbackUrl, resolvedUrl);
                 } else {
-                    renderEmbedIframeUi(fallbackUrl, fallbackUrl, "");
+                    renderDirectKickActionUi(
+                        fallbackUrl,
+                        "Bu klip için doğrudan video akışı alınamadı. Klibi Kick'te açabilirsin.",
+                        ""
+                    );
                 }
             } catch (_) {
                 const fallbackUrl = buildClipFallbackUrl(activeModalClip, type);
-                renderEmbedIframeUi(fallbackUrl, fallbackUrl, "");
+                renderDirectKickActionUi(
+                    fallbackUrl,
+                    "Klip yüklenirken bir sorun oluştu. Klibi Kick'te açabilirsin.",
+                    ""
+                );
             }
         }
 
-        if (footEmbedBtn) {
-            footEmbedBtn.addEventListener("click", () => {
-                const target = buildClipFallbackUrl(activeModalClip);
-                renderEmbedIframeUi(target, target, activeModalClip?.streamUrl || "");
-            });
+        if (footFullscreenBtn) {
+            footFullscreenBtn.addEventListener("click", requestPlayerFullscreen);
         }
 
         const otherLinksEl = document.getElementById("otherLinksDetails");
