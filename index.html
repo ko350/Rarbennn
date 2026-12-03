@@ -1416,7 +1416,7 @@
         .clip-player-stage {
             position: relative;
             width: 100%;
-            min-height: 240px;
+            min-height: 250px;
             aspect-ratio: 16 / 9;
             background: #07020a;
             display: flex;
@@ -1424,21 +1424,23 @@
             justify-content: center;
         }
 
-        .clip-player-stage video {
+        .clip-player-stage video,
+        .clip-player-stage iframe {
             width: 100%;
             height: 100%;
             display: block;
+            border: 0;
             background: #000000;
             object-fit: contain;
         }
 
         .clip-video-notice {
-            padding: 24px 20px;
+            padding: 22px 18px;
             text-align: center;
             color: var(--muted);
             font-size: 12.5px;
             line-height: 1.75;
-            max-width: 460px;
+            max-width: 540px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1449,7 +1451,29 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
+            gap: 9px;
+        }
+
+        .clip-mini-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 139, 196, 0.45);
+            color: var(--pink-light);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .clip-mini-btn:hover {
+            background: rgba(255, 79, 163, 0.26);
+            color: #ffffff;
         }
 
         .clip-modal-foot {
@@ -1462,6 +1486,13 @@
             border-top: 1px solid rgba(255, 139, 196, 0.2);
             font-size: 11px;
             color: var(--muted);
+        }
+
+        .clip-foot-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
         }
 
         .clip-ext-link {
@@ -1687,7 +1718,6 @@
         <div class="section-title">ANA BAĞLANTILAR</div>
 
         <nav class="menu">
-            <!-- KICK -->
             <a href="https://kick.com/rarbennn" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="link-left">
                     <span class="icon-slot">
@@ -1705,7 +1735,6 @@
                 </span>
             </a>
 
-            <!-- BYNOGAME DESTEK -->
             <a href="https://donate.bynogame.com/rarbennn" target="_blank" rel="noopener noreferrer" class="link-btn donate-btn">
                 <span class="link-left">
                     <span class="icon-slot">
@@ -1724,7 +1753,6 @@
                 </span>
             </a>
 
-            <!-- DISCORD -->
             <a href="https://discord.gg/H9q3nkr3nS" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="link-left">
                     <span class="icon-slot">
@@ -1742,7 +1770,6 @@
                 </span>
             </a>
 
-            <!-- INSTAGRAM -->
             <a href="https://www.instagram.com/rarbennn?vrfl=czI0azBqNHZjeXY=" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="link-left">
                     <span class="icon-slot">
@@ -1762,7 +1789,6 @@
                 </span>
             </a>
 
-            <!-- YOUTUBE -->
             <a href="https://youtube.com/@rarbennn?si=cmO38_e32fNFl-Dc" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span class="link-left">
                     <span class="icon-slot">
@@ -1814,9 +1840,9 @@
                             </span>
                         </div>
                         <div class="clip-body">
-                            <div class="clip-title" id="topClipTitle">Klip yükleniyor...</div>
+                            <div class="clip-title" id="topClipTitle">En Çok İzlenen Klip</div>
                             <div class="clip-meta">
-                                <span class="clip-views" id="topClipViews">Kontrol ediliyor</span>
+                                <span class="clip-views" id="topClipViews">Otomatik yükleniyor...</span>
                                 <span id="topClipDuration">KLİP</span>
                             </div>
                         </div>
@@ -1834,9 +1860,9 @@
                             </span>
                         </div>
                         <div class="clip-body">
-                            <div class="clip-title" id="latestClipTitle">Klip yükleniyor...</div>
+                            <div class="clip-title" id="latestClipTitle">Son Klip</div>
                             <div class="clip-meta">
-                                <span class="clip-views" id="latestClipViews">Kontrol ediliyor</span>
+                                <span class="clip-views" id="latestClipViews">Otomatik yükleniyor...</span>
                                 <span id="latestClipDate">YENİ</span>
                             </div>
                         </div>
@@ -1866,9 +1892,12 @@
             <div class="clip-player-stage" id="clipPlayerStage"></div>
             <div class="clip-modal-foot">
                 <span id="clipModalMeta">Kick Klipler</span>
-                <a href="https://kick.com/rarbennn/clips" target="_blank" rel="noopener noreferrer" class="clip-ext-link" id="clipExternalLink">
-                    KICK'TE AÇ ↗
-                </a>
+                <div class="clip-foot-actions">
+                    <button type="button" class="clip-mini-btn" id="footEmbedBtn">GÖMÜLÜ PENCERE</button>
+                    <a href="https://kick.com/rarbennn/clips" target="_blank" rel="noopener noreferrer" class="clip-ext-link" id="clipExternalLink">
+                        KICK'TE AÇ ↗
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -1997,7 +2026,7 @@
                 osc.stop(now + 0.12);
             }
 
-            const targets = document.querySelectorAll(".link-btn, summary, .bg-music-toggle, #streamStatus, .clip-card, .clip-modal-close, #closeDevSecretModal");
+            const targets = document.querySelectorAll(".link-btn, summary, .bg-music-toggle, #streamStatus, .clip-card, .clip-modal-close, #closeDevSecretModal, #footEmbedBtn");
             targets.forEach((el) => {
                 el.addEventListener("pointerenter", () => {
                     if (el.id === "streamStatus" && !el.classList.contains("live")) return;
@@ -2837,7 +2866,6 @@
     </script>
 
     <script>
-        const directAudio = document.getElementById("directAudio");
         let isPlaying = false;
         let ytPlayer = null;
         let ytPlayerReady = false;
@@ -3204,6 +3232,7 @@
             top: null,
             latest: null
         };
+        let activeModalClip = null;
 
         function goToLiveStream() {
             if (!isStreamLive) return;
@@ -3219,52 +3248,84 @@
             }
         });
 
-        function fetchWithTimeout(url, timeoutMs = 5500) {
+        function fetchWithTimeout(url, timeoutMs = 7000) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             return fetch(url, {
                 cache: "no-store",
                 signal: controller.signal,
                 headers: {
-                    "Accept": "application/json, text/plain, */*"
+                    "Accept": "application/json, text/plain, text/html, */*"
                 }
             }).finally(() => clearTimeout(timer));
         }
 
-        function unwrapProxyPayload(rawText) {
-            if (!rawText) return null;
+        function buildProxyUrlList(targetUrl) {
+            const encoded = encodeURIComponent(targetUrl);
+            return [
+                targetUrl,
+                `https://corsproxy.io/?${encoded}`,
+                `https://api.allorigins.win/get?url=${encoded}`,
+                `https://api.allorigins.win/raw?url=${encoded}`,
+                `https://thingproxy.freeboard.io/fetch/${targetUrl}`,
+                `https://api.codetabs.com/v1/proxy?quest=${encoded}`
+            ];
+        }
+
+        function unwrapRawText(rawText) {
+            if (!rawText || typeof rawText !== "string") return "";
             const trimmed = rawText.trim();
             try {
                 const parsed = JSON.parse(trimmed);
-                if (parsed && typeof parsed.contents === "string") {
-                    return JSON.parse(parsed.contents);
-                }
-                return parsed;
+                if (parsed && typeof parsed.contents === "string") return parsed.contents;
+                if (parsed && typeof parsed.data === "string") return parsed.data;
+                if (parsed && typeof parsed.body === "string") return parsed.body;
+                return trimmed;
             } catch (_) {
-                return null;
+                return trimmed;
             }
         }
 
-        async function fetchKickJson(path) {
-            const targetUrl = `https://kick.com${path}`;
-            const candidateUrls = [
-                targetUrl,
-                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
-                `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`
-            ];
+        async function fetchSingleProxyText(url) {
+            try {
+                const res = await fetchWithTimeout(url, 5500);
+                if (!res.ok) return "";
+                const txt = await res.text();
+                const unwrapped = unwrapRawText(txt);
+                if (unwrapped && unwrapped.length > 2) {
+                    return unwrapped;
+                }
+            } catch (_) {}
+            return "";
+        }
 
-            for (const url of candidateUrls) {
-                try {
-                    const res = await fetchWithTimeout(url, 5500);
-                    if (!res.ok) continue;
-                    const txt = await res.text();
-                    const data = unwrapProxyPayload(txt);
-                    if (data && typeof data === "object") {
-                        return data;
-                    }
-                } catch (_) {}
+        async function fetchRawTextViaProxies(targetUrl) {
+            try {
+                const urls = buildProxyUrlList(targetUrl);
+                for (let i = 0; i < urls.length; i += 2) {
+                    const batch = urls.slice(i, i + 2).map((u) => fetchSingleProxyText(u).then((r) => {
+                        if (!r) throw new Error("empty");
+                        return r;
+                    }));
+                    try {
+                        const winner = await Promise.any(batch);
+                        if (winner) return winner;
+                    } catch (_) {}
+                }
+            } catch (_) {}
+            return "";
+        }
+
+        async function fetchKickJson(path) {
+            try {
+                const targetUrl = path.startsWith("http") ? path : `https://kick.com${path}`;
+                const raw = await fetchRawTextViaProxies(targetUrl);
+                if (!raw) return null;
+                const obj = JSON.parse(raw);
+                return obj && typeof obj === "object" ? obj : null;
+            } catch (_) {
+                return null;
             }
-            return null;
         }
 
         function parseStartTimeMs(streamObj) {
@@ -3394,64 +3455,20 @@
             return new Date(ts).toLocaleDateString("tr-TR", { day: "2-digit", month: "short" });
         }
 
-        function buildClipFallbackUrl(clip) {
+        function buildClipFallbackUrl(clip, type = "") {
             if (clip && typeof clip.pageUrl === "string" && clip.pageUrl.trim()) {
                 return clip.pageUrl.trim();
             }
             if (clip && clip.id) {
                 return `https://kick.com/${channel}/clips/${encodeURIComponent(String(clip.id))}`;
             }
-            return allClipsUrl;
-        }
-
-        function normalizeClipItem(raw) {
-            if (!raw || typeof raw !== "object") return null;
-            const id = raw.id || raw.clip_id || raw.uuid || "";
-            const title = (raw.title || raw.name || "İsimsiz Klip").trim();
-            const views = Number(raw.view_count ?? raw.views ?? raw.viewCount ?? 0) || 0;
-            const createdAt = raw.created_at || raw.started_at || raw.published_at || "";
-            const duration = raw.duration || raw.length || 0;
-            const thumb = raw.thumbnail_url
-                || raw.thumbnail
-                || raw.clip_thumbnail
-                || raw.thumbnail_src
-                || raw.vod?.thumbnail
-                || "";
-            const streamUrl = raw.clip_url
-                || raw.video_url
-                || raw.playback_url
-                || raw.stream_url
-                || raw.mp4_url
-                || raw.source
-                || "";
-            const pageUrl = raw.url
-                || raw.clip_page_url
-                || (id ? `https://kick.com/${channel}/clips/${id}` : allClipsUrl);
-
-            return {
-                id,
-                title,
-                views,
-                createdAt,
-                duration,
-                thumb,
-                streamUrl,
-                pageUrl
-            };
-        }
-
-        function extractClipsArray(payload) {
-            if (!payload) return [];
-            if (Array.isArray(payload)) return payload;
-            if (Array.isArray(payload.clips)) return payload.clips;
-            if (Array.isArray(payload.items)) return payload.items;
-            if (payload.data) {
-                if (Array.isArray(payload.data)) return payload.data;
-                if (Array.isArray(payload.data.clips)) return payload.data.clips;
-                if (Array.isArray(payload.data.items)) return payload.data.items;
-                if (Array.isArray(payload.data.data)) return payload.data.data;
+            if (type === "top") {
+                return `${allClipsUrl}?sort=view`;
             }
-            return [];
+            if (type === "latest") {
+                return `${allClipsUrl}?sort=date`;
+            }
+            return allClipsUrl;
         }
 
         function applyClipCard(type, clip) {
@@ -3461,15 +3478,17 @@
             const extraEl = document.getElementById(type === "top" ? "topClipDuration" : "latestClipDate");
 
             if (!clip) {
-                titleEl.textContent = type === "top" ? "Kick Klipler (En Çok İzlenen)" : "Kick Klipler (Son Klipler)";
-                viewsEl.textContent = "Doğrudan Kick'te aç";
-                extraEl.textContent = "KICK ↗";
+                titleEl.textContent = type === "top" ? "En Çok İzlenen Kick Klip" : "Son Kick Klip";
+                viewsEl.textContent = "Kick'te aç";
+                extraEl.textContent = type === "top" ? "TOP" : "YENİ";
                 thumbEl.style.display = "none";
                 return;
             }
 
             titleEl.textContent = clip.title;
-            viewsEl.textContent = `${clip.views.toLocaleString("tr-TR")} izlenme`;
+            viewsEl.textContent = clip.views > 0
+                ? `${clip.views.toLocaleString("tr-TR")} izlenme`
+                : "Oynatıcıda aç";
             extraEl.textContent = type === "top"
                 ? formatClipDuration(clip.duration)
                 : formatClipRelativeDate(clip.createdAt);
@@ -3488,48 +3507,46 @@
         }
 
         async function loadChannelClips() {
-            const paths = [
-                `/api/v2/channels/${channel}/clips?sort=view&time=all`,
-                `/api/v2/channels/${channel}/clips?sort=date`,
-                `/api/v2/channels/${channel}/clips`
-            ];
-
-            let collected = [];
-
-            for (const path of paths) {
-                const json = await fetchKickJson(path);
-                if (!json) continue;
-                const list = extractClipsArray(json).map(normalizeClipItem).filter(Boolean);
-                if (list.length) {
-                    collected = collected.concat(list);
+            try {
+                const res = await fetchWithTimeout(`/api/clips?channel=${encodeURIComponent(channel)}`, 7500);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && (data.topClip || data.latestClip)) {
+                        loadedClips.top = data.topClip || null;
+                        loadedClips.latest = data.latestClip || null;
+                        applyClipCard("top", loadedClips.top);
+                        applyClipCard("latest", loadedClips.latest);
+                        return;
+                    }
                 }
-            }
+            } catch (_) {}
 
-            if (!collected.length) {
-                loadedClips.top = null;
-                loadedClips.latest = null;
-                applyClipCard("top", null);
-                applyClipCard("latest", null);
-                return;
-            }
+            loadedClips.top = null;
+            loadedClips.latest = null;
+            applyClipCard("top", null);
+            applyClipCard("latest", null);
+        }
 
-            const uniqueMap = new Map();
-            collected.forEach((item) => {
-                const key = item.id || `${item.title}-${item.createdAt}`;
-                if (!uniqueMap.has(key)) {
-                    uniqueMap.set(key, item);
+        async function resolveClipPlaybackUrl(clip) {
+            if (!clip) return "";
+            if (clip.streamUrl) return clip.streamUrl;
+            if (!clip.id) return "";
+
+            try {
+                const res = await fetchWithTimeout(
+                    `/api/clips?channel=${encodeURIComponent(channel)}&clipId=${encodeURIComponent(String(clip.id))}`,
+                    7500
+                );
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.streamUrl) {
+                        clip.streamUrl = data.streamUrl;
+                        return data.streamUrl;
+                    }
                 }
-            });
+            } catch (_) {}
 
-            const uniqueClips = Array.from(uniqueMap.values());
-            const byViews = [...uniqueClips].sort((a, b) => b.views - a.views);
-            const byDate = [...uniqueClips].sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
-
-            loadedClips.top = byViews[0] || null;
-            loadedClips.latest = byDate[0] || null;
-
-            applyClipCard("top", loadedClips.top);
-            applyClipCard("latest", loadedClips.latest);
+            return "";
         }
 
         const clipModal = document.getElementById("clipModal");
@@ -3538,6 +3555,7 @@
         const clipModalTitle = document.getElementById("clipModalTitle");
         const clipModalMeta = document.getElementById("clipModalMeta");
         const clipExternalLink = document.getElementById("clipExternalLink");
+        const footEmbedBtn = document.getElementById("footEmbedBtn");
 
         function closeClipModal() {
             const activeVideo = clipPlayerStage.querySelector("video");
@@ -3550,16 +3568,74 @@
             }
             clipModal.classList.remove("open");
             clipPlayerStage.innerHTML = "";
+            activeModalClip = null;
         }
 
-        function renderBackdoorFallbackUi(targetUrl, reasonText) {
+        function buildEmbedUrl(targetUrl, fallbackUrl) {
+            const base = targetUrl || fallbackUrl || allClipsUrl;
+            try {
+                const parsed = new URL(base);
+                if (!parsed.searchParams.has("autoplay")) {
+                    parsed.searchParams.set("autoplay", "1");
+                }
+                return parsed.toString();
+            } catch (_) {
+                return base.includes("?") ? `${base}&autoplay=1` : `${base}?autoplay=1`;
+            }
+        }
+
+        function renderEmbedIframeUi(targetUrl, fallbackUrl, streamUrl = "") {
+            const safeUrl = targetUrl || fallbackUrl || allClipsUrl;
+            const embedUrl = buildEmbedUrl(safeUrl, fallbackUrl);
+
+            clipPlayerStage.innerHTML = `
+                <iframe src="${embedUrl}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="no-referrer"></iframe>
+            `;
+
+            const iframe = clipPlayerStage.querySelector("iframe");
+            let settled = false;
+
+            const watchdog = setTimeout(() => {
+                if (!settled) {
+                    settled = true;
+                    renderBackdoorFallbackUi(
+                        safeUrl,
+                        "Akış bağlantısı bulunamadı veya gömülü pencere engellendi. Klibi doğrudan Kick üzerinde açabilirsin.",
+                        streamUrl
+                    );
+                }
+            }, 4500);
+
+            if (iframe) {
+                iframe.addEventListener("load", () => {
+                    settled = true;
+                    clearTimeout(watchdog);
+                });
+                iframe.addEventListener("error", () => {
+                    settled = true;
+                    clearTimeout(watchdog);
+                    renderBackdoorFallbackUi(
+                        safeUrl,
+                        "Gömülü oynatıcı bu tarayıcıda açılamadı. Klibi Kick üzerinden açabilirsin.",
+                        streamUrl
+                    );
+                });
+            }
+        }
+
+        function renderBackdoorFallbackUi(targetUrl, reasonText, streamUrl = "") {
             const safeUrl = targetUrl || allClipsUrl;
+            const directBtn = streamUrl
+                ? `<button type="button" class="clip-mini-btn" id="retryDirectStreamBtn">VİDEOYU TEKRAR DENE</button>`
+                : "";
+
             clipPlayerStage.innerHTML = `
                 <div class="clip-video-notice">
                     <div>${reasonText}</div>
                     <div class="clip-fallback-actions">
+                        ${directBtn}
                         <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="clip-ext-link">
-                            KLİBİ KICK'TE AÇ ↗
+                            KLİBİ AÇ ↗
                         </a>
                         <a href="${allClipsUrl}" target="_blank" rel="noopener noreferrer" class="clip-ext-link">
                             TÜM KLİPLER ↗
@@ -3567,127 +3643,169 @@
                     </div>
                 </div>
             `;
+
+            const retryBtn = document.getElementById("retryDirectStreamBtn");
+            if (retryBtn && streamUrl) {
+                retryBtn.addEventListener("click", () => {
+                    playStreamWithCascade([streamUrl], safeUrl, streamUrl);
+                });
+            }
         }
 
-        function attachHlsIfNeeded(videoEl, streamUrl, fallbackUrl) {
-            if (!/\.m3u8(\?|$)/i.test(streamUrl)) {
-                videoEl.src = streamUrl;
-                videoEl.play().catch(() => {
-                    renderBackdoorFallbackUi(
-                        fallbackUrl,
-                        "Tarayıcı video akışını otomatik oynatmadı. Arka kapı üzerinden klibi doğrudan Kick'te açabilirsin."
-                    );
-                });
-                return;
-            }
-
-            if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
-                videoEl.src = streamUrl;
-                videoEl.play().catch(() => {
-                    renderBackdoorFallbackUi(
-                        fallbackUrl,
-                        "HLS akışı tarayıcıda oynatılamadı. Klibi doğrudan Kick üzerinde açmak için aşağıdaki arka kapı butonunu kullan."
-                    );
-                });
-                return;
-            }
-
-            const startHls = () => {
-                if (window.Hls && window.Hls.isSupported()) {
-                    const hls = new window.Hls();
-                    hls.loadSource(streamUrl);
-                    hls.attachMedia(videoEl);
-                    hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-                        videoEl.play().catch(() => {});
-                    });
-                    hls.on(window.Hls.Events.ERROR, (_, data) => {
-                        if (data && data.fatal) {
-                            renderBackdoorFallbackUi(
-                                fallbackUrl,
-                                "Canlı/HLS klip akışı tarayıcıda açılamadı. Klibi doğrudan Kick üzerinde açabilirsin."
-                            );
-                        }
-                    });
-                } else {
-                    renderBackdoorFallbackUi(
-                        fallbackUrl,
-                        "Tarayıcın bu video formatını desteklemiyor. Klibi doğrudan Kick'te açmak için arka kapıyı kullan."
-                    );
+        function attachHlsOrDirect(videoEl, url, onFail) {
+            try {
+                if (!/\.m3u8(\?|$)/i.test(url)) {
+                    videoEl.src = url;
+                    videoEl.play().catch(() => {});
+                    return;
                 }
-            };
 
-            if (window.Hls) {
-                startHls();
-            } else {
-                const hlsScript = document.createElement("script");
-                hlsScript.src = "https://cdn.jsdelivr.net/npm/hls.js@latest";
-                hlsScript.onload = startHls;
-                hlsScript.onerror = () => {
-                    renderBackdoorFallbackUi(
-                        fallbackUrl,
-                        "HLS oynatıcı yüklenemedi. Klibi doğrudan Kick üzerinde açmak için arka kapıyı kullan."
-                    );
+                if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
+                    videoEl.src = url;
+                    videoEl.play().catch(() => {});
+                    return;
+                }
+
+                const runHls = () => {
+                    try {
+                        if (window.Hls && window.Hls.isSupported()) {
+                            const hls = new window.Hls({
+                                enableWorker: true,
+                                lowLatencyMode: true
+                            });
+                            hls.loadSource(url);
+                            hls.attachMedia(videoEl);
+                            hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+                                videoEl.play().catch(() => {});
+                            });
+                            hls.on(window.Hls.Events.ERROR, (_, data) => {
+                                if (data && data.fatal) {
+                                    try { hls.destroy(); } catch (_) {}
+                                    onFail();
+                                }
+                            });
+                        } else {
+                            onFail();
+                        }
+                    } catch (_) {
+                        onFail();
+                    }
                 };
-                document.head.appendChild(hlsScript);
+
+                if (window.Hls) {
+                    runHls();
+                } else {
+                    const s = document.createElement("script");
+                    s.src = "https://cdn.jsdelivr.net/npm/hls.js@latest";
+                    s.onload = runHls;
+                    s.onerror = onFail;
+                    document.head.appendChild(s);
+                }
+            } catch (_) {
+                onFail();
             }
         }
 
-        function openClipModal(type) {
-            const clip = loadedClips[type];
-            const fallbackUrl = buildClipFallbackUrl(clip);
-
-            if (!clip) {
-                window.open(allClipsUrl, "_blank", "noopener,noreferrer");
+        function playStreamWithCascade(candidates, fallbackUrl, rawStreamUrl = "") {
+            const list = Array.from(new Set((candidates || []).filter(Boolean)));
+            if (!list.length) {
+                renderEmbedIframeUi(fallbackUrl, fallbackUrl, rawStreamUrl);
                 return;
             }
 
-            if (typeof isPlaying !== "undefined" && isPlaying) {
-                toggleMusic();
-            }
+            let index = 0;
 
-            clipModalBadge.textContent = type === "top" ? "EN ÇOK İZLENEN KLİP" : "SON KLİP";
-            clipModalTitle.textContent = clip.title;
-            clipModalMeta.textContent = `${clip.views.toLocaleString("tr-TR")} izlenme • ${formatClipRelativeDate(clip.createdAt)}`;
-            clipExternalLink.href = fallbackUrl;
-            clipPlayerStage.innerHTML = "";
+            function attemptNext() {
+                if (index >= list.length) {
+                    renderEmbedIframeUi(fallbackUrl, fallbackUrl, rawStreamUrl);
+                    return;
+                }
 
-            if (clip.streamUrl) {
+                const currentUrl = list[index++];
+                clipPlayerStage.innerHTML = "";
                 const video = document.createElement("video");
                 video.controls = true;
                 video.autoplay = true;
                 video.playsInline = true;
                 video.preload = "metadata";
-                if (clip.thumb) video.poster = clip.thumb;
 
-                let fallbackTriggered = false;
-                const triggerStreamFallback = () => {
-                    if (fallbackTriggered) return;
-                    fallbackTriggered = true;
-                    renderBackdoorFallbackUi(
-                        fallbackUrl,
-                        "Bu klip tarayıcı içinde oynatılamadı (erişim veya akış kısıtlı). Arka kapı üzerinden klibi doğrudan Kick'te açabilirsin."
-                    );
+                let moved = false;
+                const advance = () => {
+                    if (moved) return;
+                    moved = true;
+                    attemptNext();
                 };
 
-                video.addEventListener("error", triggerStreamFallback);
+                video.addEventListener("error", advance);
                 video.addEventListener("stalled", () => {
                     setTimeout(() => {
-                        if (video.readyState === 0 && !video.currentSrc) {
-                            triggerStreamFallback();
+                        if (!moved && video.readyState === 0) {
+                            advance();
                         }
-                    }, 3200);
+                    }, 2400);
                 });
 
                 clipPlayerStage.appendChild(video);
-                attachHlsIfNeeded(video, clip.streamUrl, fallbackUrl);
-            } else {
-                renderBackdoorFallbackUi(
-                    fallbackUrl,
-                    "Bu klip için doğrudan video dosyası verilmedi; arka kapı üzerinden klibi doğrudan Kick'te açabilirsin."
-                );
+                attachHlsOrDirect(video, currentUrl, advance);
             }
 
-            clipModal.classList.add("open");
+            attemptNext();
+        }
+
+        async function openClipModal(type) {
+            try {
+                if (!loadedClips.top && !loadedClips.latest) {
+                    await loadChannelClips();
+                }
+
+                const clip = loadedClips[type];
+                activeModalClip = clip;
+                const fallbackUrl = buildClipFallbackUrl(clip, type);
+
+                if (typeof isPlaying !== "undefined" && isPlaying) {
+                    toggleMusic();
+                }
+
+                clipModalBadge.textContent = type === "top" ? "EN ÇOK İZLENEN KLİP" : "SON KLİP";
+                clipModalTitle.textContent = clip ? clip.title : (type === "top" ? "En Çok İzlenen Kick Klip" : "Son Kick Klip");
+                clipModalMeta.textContent = clip && clip.views > 0
+                    ? `${clip.views.toLocaleString("tr-TR")} izlenme • ${formatClipRelativeDate(clip.createdAt)}`
+                    : "Kick Klip Oynatıcı";
+                clipExternalLink.href = fallbackUrl;
+                clipModal.classList.add("open");
+
+                clipPlayerStage.innerHTML = `
+                    <div class="clip-video-notice">
+                        <div>Klip akışı otomatik yükleniyor...</div>
+                    </div>
+                `;
+
+                const resolvedUrl = await resolveClipPlaybackUrl(clip);
+                if (resolvedUrl) {
+                    playStreamWithCascade([resolvedUrl], fallbackUrl, resolvedUrl);
+                } else {
+                    renderEmbedIframeUi(fallbackUrl, fallbackUrl, "");
+                }
+            } catch (_) {
+                const fallbackUrl = buildClipFallbackUrl(activeModalClip, type);
+                renderEmbedIframeUi(fallbackUrl, fallbackUrl, "");
+            }
+        }
+
+        if (footEmbedBtn) {
+            footEmbedBtn.addEventListener("click", () => {
+                const target = buildClipFallbackUrl(activeModalClip);
+                renderEmbedIframeUi(target, target, activeModalClip?.streamUrl || "");
+            });
+        }
+
+        const otherLinksEl = document.getElementById("otherLinksDetails");
+        if (otherLinksEl) {
+            otherLinksEl.addEventListener("toggle", () => {
+                if (otherLinksEl.open && (!loadedClips.top || !loadedClips.latest)) {
+                    loadChannelClips().catch(() => {});
+                }
+            });
         }
 
         document.getElementById("topClipBtn").addEventListener("click", () => openClipModal("top"));
@@ -3845,16 +3963,20 @@
         }
 
         async function syncAllKickData() {
-            const channelInfo = await getChannelData();
-            await checkStream(channelInfo);
-            await loadChannelClips();
+            try {
+                const channelInfo = await getChannelData();
+                await checkStream(channelInfo);
+                await loadChannelClips();
+            } catch (_) {}
         }
 
         syncAllKickData();
         setInterval(() => {
-            getChannelData().then((info) => checkStream(info));
+            getChannelData().then((info) => checkStream(info)).catch(() => {});
         }, 60000);
-        setInterval(loadChannelClips, 300000);
+        setInterval(() => {
+            loadChannelClips().catch(() => {});
+        }, 300000);
     </script>
 
 </body>
