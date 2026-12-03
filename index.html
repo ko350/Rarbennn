@@ -3,79 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#170b19">
-    <meta name="description" content="RaRBennn - Resmi yayıncı profili.">
-    <meta name="google-site-verification" content="a_AOK5OHXIKlsYk4KhHCyXDE1uf-Jalm1Dpab-Ruhek" />
-    <title>RaRBennn | Official</title>
-
-    <!-- Google Fonts: Space Grotesk -->
+    <title>RaRBennn | Yayıncı</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <style>
+        :root {
+            --pink: #ff4fa3;
+            --pink-light: #ff8bc4;
+            --pink-soft: #ffaad4;
+            --purple: #c084fc;
+            --muted: #c8b2c7;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            -webkit-touch-callout: none;
-        }
-
-        img {
-            -webkit-user-drag: none;
-            user-drag: none;
-        }
-
-        :root {
-            --pink: #ff4fa3;
-            --pink-soft: #ff8bc4;
-            --pink-light: #ffc1df;
-            --violet: #c084fc;
-            --bg: #100812;
-            --surface: rgba(22, 9, 26, 0.87);
-            --surface-elevated: rgba(46, 18, 52, 0.94);
-            --text: #fff5fb;
-            --muted: #c7acc4;
-            --glass-border: rgba(255, 139, 196, 0.4);
-            --neon-border: rgba(255, 79, 163, 0.68);
         }
 
         body {
             min-height: 100vh;
-            padding: 48px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             font-family: 'Space Grotesk', sans-serif;
-            color: var(--text);
-            background:
-                radial-gradient(circle at 50% 10%, rgba(255, 79, 163, 0.28), transparent 44%),
-                radial-gradient(circle at 16% 80%, rgba(192, 132, 252, 0.17), transparent 48%),
-                radial-gradient(circle at 86% 76%, rgba(255, 79, 163, 0.15), transparent 46%),
-                linear-gradient(180deg, rgba(16, 8, 18, 0.76), rgba(8, 3, 10, 0.95)),
-                url('bg.jpg') center / cover fixed;
+            background: #100812;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 18px;
             overflow-x: hidden;
             position: relative;
         }
 
-        body.is-mobile-device {
-            padding: 28px 14px;
-            background:
-                radial-gradient(circle at 50% 6%, rgba(255, 79, 163, 0.30), transparent 52%),
-                radial-gradient(circle at 14% 86%, rgba(192, 132, 252, 0.22), transparent 54%),
-                radial-gradient(circle at 88% 76%, rgba(255, 79, 163, 0.18), transparent 52%),
-                linear-gradient(180deg, rgba(20, 8, 25, 0.76), rgba(8, 3, 12, 0.96)),
-                url('bg.jpg') center / cover no-repeat;
+        .bg-music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 120;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            min-height: 38px;
+            border-radius: 999px;
+            background: rgba(24, 10, 28, 0.85);
+            border: 1px solid rgba(255, 139, 196, 0.45);
+            color: var(--pink-light);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            transition: all 0.22s ease;
         }
 
-        body.is-mobile-device .weather-layer,
-        body.is-mobile-device .crt-glitch-bg,
-        body.is-mobile-device::before {
-            display: none !important;
+        .bg-music-toggle:hover,
+        .bg-music-toggle.playing {
+            background: rgba(255, 79, 163, 0.24);
+            border-color: var(--pink);
+            color: #ffffff;
+            box-shadow: 0 0 22px rgba(255, 79, 163, 0.35);
+        }
+
+        .music-icon {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .eq-bars i {
+            display: block;
+            width: 2.5px;
+            height: 4px;
+            border-radius: 2px;
+            background: currentColor;
+            opacity: 0.55;
+        }
+
+        .bg-music-toggle.playing .eq-bars i {
+            opacity: 1;
+            animation: eqBounce 0.75s ease-in-out infinite;
+        }
+
+        .bg-music-toggle.playing .eq-bars i:nth-child(2) {
+            animation-delay: 0.18s;
+        }
+
+        .bg-music-toggle.playing .eq-bars i:nth-child(3) {
+            animation-delay: 0.36s;
+        }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 3px; }
+            50% { height: 12px; }
+        }
+
+        .yt-player-host {
+            position: fixed;
+            width: 1px;
+            height: 1px;
+            opacity: 0.001;
+            pointer-events: none;
+            left: -9999px;
+            top: 0;
         }
 
         .weather-layer {
@@ -86,604 +124,265 @@
             overflow: hidden;
         }
 
-        #weatherCanvas {
+        .fog-haze {
             position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
+            inset: -12%;
+            background:
+                radial-gradient(ellipse at 20% 25%, rgba(255, 79, 163, 0.14), transparent 58%),
+                radial-gradient(ellipse at 80% 70%, rgba(192, 132, 252, 0.12), transparent 60%),
+                linear-gradient(180deg, rgba(16, 8, 18, 0.12) 0%, rgba(28, 11, 34, 0.28) 100%);
+            filter: blur(22px);
+            animation: fogDrift 18s ease-in-out infinite alternate;
+        }
+
+        .fog-haze.storm-swell {
+            filter: blur(18px) brightness(1.22);
+        }
+
+        @keyframes fogDrift {
+            0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+            100% { transform: translate3d(2%, 1.5%, 0) scale(1.04); }
+        }
+
+        .fog-bank {
+            position: absolute;
+            left: -25%;
+            right: -25%;
+            height: 36%;
+            top: 12%;
+            background: radial-gradient(ellipse at center, rgba(255, 139, 196, 0.09), transparent 72%);
+            filter: blur(28px);
+            animation: bankMove 22s linear infinite alternate;
+        }
+
+        .fog-bank.second {
+            top: 44%;
+            animation-duration: 28s;
+            animation-direction: alternate-reverse;
+        }
+
+        .fog-bank.third {
+            top: 72%;
+            animation-duration: 34s;
+        }
+
+        @keyframes bankMove {
+            0% { transform: translateX(-6%); }
+            100% { transform: translateX(6%); }
         }
 
         .lightning-flash {
             position: absolute;
             inset: 0;
-            background:
-                radial-gradient(ellipse 85% 60% at 50% 8%, rgba(255, 130, 198, 0.56), rgba(255, 79, 163, 0.26) 48%, rgba(168, 85, 247, 0.12) 74%, transparent 92%),
-                linear-gradient(180deg, rgba(255, 165, 215, 0.26) 0%, rgba(255, 79, 163, 0.08) 55%, transparent 100%);
+            background: radial-gradient(circle at 50% 20%, rgba(255, 145, 205, 0.35), rgba(255, 79, 163, 0.14) 55%, transparent 80%);
             opacity: 0;
-            pointer-events: none;
-            mix-blend-mode: screen;
-            transition: opacity 0.24s ease-out;
+            transition: opacity 0.08s ease;
         }
 
-        .fog-haze {
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 50% 35%, rgba(255, 79, 163, 0.16), transparent 68%),
-                linear-gradient(180deg, rgba(24, 11, 28, 0.52) 0%, rgba(42, 20, 46, 0.42) 52%, rgba(56, 25, 60, 0.74) 100%);
-            transition: transform 0.65s ease, filter 0.65s ease;
-        }
-
-        .fog-haze.storm-swell {
-            transform: scale(1.055);
-            filter: brightness(1.18);
-        }
-
-        .fog-bank {
-            position: absolute;
-            inset: -32%;
-            background:
-                radial-gradient(ellipse at 20% 70%, rgba(235, 200, 228, 0.28), transparent 54%),
-                radial-gradient(ellipse at 78% 35%, rgba(255, 139, 196, 0.24), transparent 52%),
-                radial-gradient(ellipse at 50% 92%, rgba(225, 205, 232, 0.32), transparent 60%);
-            filter: blur(50px);
-            animation: fogDrift 14s ease-in-out infinite alternate;
-        }
-
-        .fog-bank.second {
-            background:
-                radial-gradient(ellipse at 72% 78%, rgba(255, 79, 163, 0.23), transparent 52%),
-                radial-gradient(ellipse at 28% 28%, rgba(248, 235, 248, 0.21), transparent 56%),
-                radial-gradient(ellipse at 50% 60%, rgba(190, 125, 205, 0.20), transparent 62%);
-            filter: blur(62px);
-            animation: fogDriftReverse 24s ease-in-out infinite alternate;
-        }
-
-        .fog-bank.third {
-            background:
-                radial-gradient(ellipse at 18% 22%, rgba(255, 120, 190, 0.19), transparent 55%),
-                radial-gradient(ellipse at 82% 82%, rgba(230, 198, 235, 0.23), transparent 58%),
-                radial-gradient(ellipse at 50% 48%, rgba(255, 79, 163, 0.13), transparent 64%);
-            filter: blur(74px);
-            animation: fogDriftDeep 30s ease-in-out infinite alternate;
-        }
-
-        @keyframes fogDrift {
-            0% { transform: translate(-7%, 2%) scale(1.03); }
-            100% { transform: translate(7%, -3%) scale(1.12); }
-        }
-
-        @keyframes fogDriftReverse {
-            0% { transform: translate(5%, -2%) scale(1.07); }
-            100% { transform: translate(-6%, 3%) scale(1.01); }
-        }
-
-        @keyframes fogDriftDeep {
-            0% { transform: translate(-3%, -3%) scale(1.05); }
-            100% { transform: translate(4%, 3%) scale(1.10); }
+        #weatherCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         .crt-glitch-bg {
             position: fixed;
             inset: 0;
             pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-            opacity: 0.56;
-        }
-
-        .crt-glitch-bg::before {
-            content: "";
-            position: absolute;
-            inset: -50%;
+            z-index: 2;
             background: repeating-linear-gradient(
-                0deg,
-                rgba(255, 79, 163, 0.085) 0px,
-                rgba(168, 85, 247, 0.065) 2px,
-                rgba(255, 255, 255, 0.035) 4px,
-                transparent 6px
+                to bottom,
+                rgba(255, 255, 255, 0.02) 0px,
+                rgba(255, 255, 255, 0.02) 1px,
+                transparent 1px,
+                transparent 4px
             );
-            animation: scanlineScroll 12s linear infinite;
-        }
-
-        .crt-glitch-bg::after {
-            content: "";
-            position: absolute;
-            top: -100%;
-            left: 0;
-            width: 100%;
-            height: 44px;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 79, 163, 0.22),
-                rgba(216, 180, 254, 0.3),
-                rgba(255, 255, 255, 0.24),
-                transparent
-            );
-            filter: blur(8px);
-            animation: monitorBar 6s ease-in-out infinite;
-        }
-
-        @keyframes scanlineScroll {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(50px); }
-        }
-
-        @keyframes monitorBar {
-            0% { top: -20%; opacity: 0; }
-            50% { opacity: 1; }
-            100% { top: 120%; opacity: 0; }
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            width: 560px;
-            height: 560px;
-            background: radial-gradient(circle, var(--pink), var(--violet) 68%, transparent);
-            filter: blur(220px);
-            opacity: 0.2;
-            top: 4%;
-            left: 50%;
-            transform: translateX(-50%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .bg-music-toggle {
-            position: fixed;
-            top: 24px;
-            right: 24px;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            min-height: 40px;
-            background: rgba(24, 11, 27, 0.92);
-            border: 1px solid rgba(255, 139, 196, 0.48);
-            padding: 9px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-            backdrop-filter: blur(18px);
-            color: var(--pink-soft);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1.2px;
-            box-shadow:
-                0 10px 28px rgba(8, 3, 12, 0.56),
-                inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .bg-music-toggle:hover {
-            border-color: var(--pink);
-            color: #ffffff;
-            transform: translateY(-1px);
-            box-shadow: 0 12px 34px rgba(255, 79, 163, 0.38);
-        }
-
-        .bg-music-toggle:active,
-        .bg-music-toggle.is-pressed {
-            transform: scale(0.95);
-            box-shadow: 0 4px 16px rgba(255, 79, 163, 0.45), inset 0 2px 8px rgba(8, 2, 12, 0.6);
-        }
-
-        .bg-music-toggle.playing {
-            border-color: var(--pink);
-            color: #ffffff;
-            background: rgba(58, 17, 56, 0.96);
-            box-shadow: 0 0 32px rgba(255, 79, 163, 0.48);
-        }
-
-        .eq-bars {
-            display: inline-flex;
-            align-items: flex-end;
-            gap: 2px;
-            height: 11px;
-        }
-
-        .eq-bars i {
-            display: block;
-            width: 2.5px;
-            height: 4px;
-            border-radius: 999px;
-            background: currentColor;
-            opacity: 0.55;
-            transition: height 0.2s ease, opacity 0.2s ease;
-        }
-
-        .eq-bars i:nth-child(2) { height: 7px; }
-        .eq-bars i:nth-child(3) { height: 5px; }
-
-        .bg-music-toggle.playing .eq-bars i {
-            opacity: 1;
-            animation: eqBounce 0.85s ease-in-out infinite;
-        }
-
-        .bg-music-toggle.playing .eq-bars i:nth-child(2) { animation-delay: 0.18s; }
-        .bg-music-toggle.playing .eq-bars i:nth-child(3) { animation-delay: 0.34s; }
-
-        @keyframes eqBounce {
-            0%, 100% { height: 3px; }
-            50% { height: 11px; }
-        }
-
-        .music-icon {
-            width: 14px;
-            height: 14px;
-            fill: currentColor;
-            animation: musicPulse 2s infinite ease-in-out;
-        }
-
-        .bg-music-toggle.playing .music-icon {
-            animation: musicSpin 1.8s linear infinite;
-        }
-
-        @keyframes musicPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.18); }
-        }
-
-        @keyframes musicSpin {
-            to { transform: rotate(360deg); }
-        }
-
-        .yt-player-host {
-            position: fixed;
-            width: 64px;
-            height: 64px;
-            opacity: 0.015;
-            bottom: 8px;
-            right: 8px;
-            z-index: 90;
-            pointer-events: none;
-            overflow: hidden;
+            opacity: 0.45;
         }
 
         .container {
-            width: 100%;
-            max-width: 560px;
             position: relative;
-            z-index: 2;
-            padding: 44px 36px;
-            background: var(--surface);
-            border: 1px solid rgba(255, 139, 196, 0.45);
-            border-radius: 28px;
-            backdrop-filter: blur(28px);
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            padding: 36px 24px;
+            border-radius: 26px;
+            background: linear-gradient(160deg, rgba(32, 12, 38, 0.88), rgba(15, 6, 20, 0.94));
+            border: 1px solid rgba(255, 139, 196, 0.34);
             box-shadow:
-                0 32px 96px rgba(6, 2, 10, 0.84),
-                0 0 84px rgba(255, 79, 163, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18),
-                inset 0 -1px 0 rgba(192, 132, 252, 0.22),
-                inset 0 0 50px rgba(255, 79, 163, 0.07);
-            animation: neonPulse 4.5s infinite alternate;
-            transform: none !important;
-            overflow: hidden;
+                0 24px 70px rgba(0, 0, 0, 0.72),
+                0 0 48px rgba(255, 79, 163, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(18px);
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
-        body.is-mobile-device .container {
-            animation: none;
-            background: rgba(24, 9, 29, 0.92);
-            border-color: rgba(255, 139, 196, 0.48);
+        .container.lightning-hit {
+            border-color: rgba(255, 195, 230, 0.78);
             box-shadow:
-                0 24px 68px rgba(5, 2, 10, 0.88),
-                0 0 56px rgba(255, 79, 163, 0.22),
-                inset 0 1px 0 rgba(255, 220, 242, 0.18),
-                inset 0 -1px 0 rgba(192, 132, 252, 0.22);
-        }
-
-        .container::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 8%;
-            right: 8%;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(255, 175, 224, 0.96), rgba(255, 79, 163, 1), rgba(216, 180, 254, 0.88), transparent);
-            pointer-events: none;
-            z-index: 2;
+                0 24px 75px rgba(0, 0, 0, 0.75),
+                0 0 65px rgba(255, 79, 163, 0.36),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
         }
 
         .card-grid-overlay {
             position: absolute;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 139, 196, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 139, 196, 0.045) 1px, transparent 1px);
-            background-size: 26px 26px;
-            mask-image: radial-gradient(ellipse at 50% 25%, rgba(0, 0, 0, 0.88), transparent 78%);
+            border-radius: 26px;
             pointer-events: none;
-            z-index: 0;
-        }
-
-        body.is-mobile-device .card-grid-overlay {
-            opacity: 0.55;
-        }
-
-        .container.lightning-hit {
-            border-color: rgba(255, 195, 235, 0.98);
-            box-shadow:
-                0 30px 96px rgba(8, 3, 12, 0.82),
-                0 0 120px rgba(255, 79, 163, 0.56),
-                0 0 64px rgba(192, 132, 252, 0.24),
-                inset 0 0 62px rgba(255, 165, 218, 0.22);
-        }
-
-        .container > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        @keyframes neonPulse {
-            0% {
-                border-color: rgba(255, 139, 196, 0.36);
-                box-shadow: 0 24px 72px rgba(8, 3, 12, 0.72), 0 0 48px rgba(255, 79, 163, 0.18);
-            }
-            100% {
-                border-color: rgba(255, 79, 163, 0.84);
-                box-shadow: 0 28px 88px rgba(8, 3, 12, 0.78), 0 0 86px rgba(255, 79, 163, 0.34);
-            }
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(14px) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            background-image:
+                linear-gradient(rgba(255, 139, 196, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 139, 196, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            mask-image: radial-gradient(circle at 50% 25%, black 35%, transparent 88%);
         }
 
         .top-line {
             display: flex;
-            flex-wrap: wrap;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 28px;
+            justify-content: center;
+            margin-bottom: 26px;
+            position: relative;
+            z-index: 2;
         }
 
         .top-badges {
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: 8px;
-            width: 100%;
         }
 
         .status-row {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
+            justify-content: center;
         }
 
         .status {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            width: fit-content;
             padding: 7px 15px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.045);
-            border: 1px solid rgba(255, 139, 196, 0.3);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(6, 2, 10, 0.35);
-            color: var(--pink-soft);
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
-            letter-spacing: 1.5px;
-            user-select: none;
-            transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease, transform 0.15s ease;
+            letter-spacing: 1.4px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--muted);
+            transition: all 0.22s ease;
         }
 
         .status.live {
-            color: #ffffff;
-            border-color: rgba(255, 79, 163, 0.78);
-            background: linear-gradient(135deg, rgba(255, 79, 163, 0.28), rgba(192, 132, 252, 0.16));
-            box-shadow: 0 0 26px rgba(255, 79, 163, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
             cursor: pointer;
+            color: #ffffff;
+            background: rgba(255, 79, 163, 0.22);
+            border-color: rgba(255, 139, 196, 0.72);
+            box-shadow: 0 0 22px rgba(255, 79, 163, 0.35);
         }
 
         .status.live:hover {
-            border-color: rgba(255, 185, 230, 0.98);
-            background: linear-gradient(135deg, rgba(255, 79, 163, 0.36), rgba(192, 132, 252, 0.2));
-            box-shadow: 0 0 32px rgba(255, 79, 163, 0.54);
             transform: translateY(-1px);
-        }
-
-        .status.live:active {
-            transform: scale(0.97);
-        }
-
-        .status-sep {
-            color: var(--pink-soft);
-            opacity: 0.75;
-            font-weight: 500;
-        }
-
-        .status-viewers {
-            color: var(--pink-light);
-            font-weight: 700;
-        }
-
-        .status-uptime {
-            color: #ffffff;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
+            background: rgba(255, 79, 163, 0.32);
         }
 
         .status-dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: var(--pink);
-            box-shadow: 0 0 12px var(--pink), 0 0 20px rgba(255, 79, 163, 0.85);
-            animation: liveDotGlow 1.5s infinite ease-in-out;
+            background: currentColor;
         }
 
-        @keyframes liveDotGlow {
-            0%, 100% {
-                transform: scale(0.95);
-                opacity: 0.75;
-                box-shadow: 0 0 8px var(--pink), 0 0 14px rgba(255, 79, 163, 0.55);
-            }
-            50% {
-                transform: scale(1.22);
-                opacity: 1;
-                box-shadow: 0 0 14px #ff9ed0, 0 0 24px rgba(255, 79, 163, 0.95);
-            }
+        .status.live .status-dot {
+            background: #53fc18;
+            box-shadow: 0 0 10px #53fc18;
         }
 
-        .status.offline { color: #b59cb2; letter-spacing: 2px; font-size: 10.5px; cursor: default; }
-        .status.offline .status-dot { background: #888; box-shadow: none; animation: none; }
-        .status.unknown { color: #deb254; letter-spacing: 2px; font-size: 10.5px; cursor: default; }
-        .status.unknown .status-dot { background: #deb254; box-shadow: none; animation: none; }
+        .status-sep {
+            opacity: 0.65;
+        }
 
         .stream-meta-row {
             display: none;
             flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
+            justify-content: center;
+            gap: 6px;
+            max-width: 360px;
         }
 
         .stream-meta-row.visible {
             display: flex;
         }
 
-        .stream-category {
-            font-size: 10.5px;
-            font-weight: 600;
-            color: #fff4fb;
-            letter-spacing: 0.9px;
-            background: linear-gradient(135deg, rgba(255, 79, 163, 0.24), rgba(192, 132, 252, 0.16));
-            border: 1px solid rgba(255, 139, 196, 0.62);
-            padding: 5px 13px;
-            border-radius: 999px;
-            width: fit-content;
-            box-shadow: 0 0 18px rgba(255, 79, 163, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-        }
-
+        .stream-category,
         .stream-title-pill {
-            font-size: 10.5px;
-            color: #f9eaf5;
-            background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(255, 139, 196, 0.34);
-            padding: 5px 13px;
+            display: none;
+            padding: 4px 10px;
             border-radius: 999px;
+            font-size: 10px;
+            color: var(--pink-soft);
+            background: rgba(255, 79, 163, 0.11);
+            border: 1px solid rgba(255, 139, 196, 0.26);
             max-width: 100%;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
         .header {
             text-align: center;
-            padding-bottom: 34px;
-            border-bottom: 1px solid rgba(255, 139, 196, 0.22);
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 139, 196, 0.2);
+            position: relative;
+            z-index: 2;
         }
 
         .avatar-wrapper {
-            width: 108px;
-            height: 108px;
-            margin: 0 auto 22px;
             position: relative;
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 18px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .avatar-wrapper::before,
-        .avatar-wrapper::after {
-            content: "";
+        .avatar-halo {
             position: absolute;
-            top: 50%;
-            width: 8px;
-            height: 2px;
-            transform: translateY(-50%);
-            background: linear-gradient(90deg, var(--pink), var(--violet));
-            border-radius: 999px;
-            box-shadow: 0 0 10px rgba(255, 79, 163, 0.75);
-            opacity: 0.85;
-            pointer-events: none;
+            inset: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 79, 163, 0.34), transparent 72%);
+            filter: blur(8px);
         }
-
-        .avatar-wrapper::before { left: -14px; }
-        .avatar-wrapper::after { right: -14px; }
 
         .avatar-spin-ring {
             position: absolute;
-            inset: -8px;
+            inset: -4px;
             border-radius: 50%;
-            background: conic-gradient(from 0deg, transparent 15%, rgba(255, 79, 163, 0.9), rgba(192, 132, 252, 0.85), transparent 85%);
-            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-            animation: avatarOrbit 7s linear infinite;
-            opacity: 0.8;
-            pointer-events: none;
+            border: 1px dashed rgba(255, 139, 196, 0.55);
+            animation: spinSlow 18s linear infinite;
         }
 
-        body.is-mobile-device .avatar-spin-ring {
-            animation-duration: 14s;
-            opacity: 0.65;
-        }
-
-        @keyframes avatarOrbit {
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
 
         .avatar-ring {
             position: absolute;
-            inset: -4px;
+            inset: 0;
             border-radius: 50%;
-            border: 2px solid var(--pink);
-            animation: dcTalkPulse 2.2s infinite ease-in-out;
-            box-shadow: 0 0 24px rgba(255, 79, 163, 0.65);
-        }
-
-        body.is-mobile-device .avatar-ring {
-            animation: none;
-            box-shadow: 0 0 18px rgba(255, 79, 163, 0.55);
-        }
-
-        .avatar-halo {
-            position: absolute;
-            inset: -16px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 79, 163, 0.28), rgba(192, 132, 252, 0.14) 65%, transparent 75%);
-            filter: blur(8px);
-            pointer-events: none;
-        }
-
-        @keyframes dcTalkPulse {
-            0% {
-                transform: scale(0.96);
-                box-shadow: 0 0 14px rgba(255, 79, 163, 0.38);
-                opacity: 0.78;
-            }
-            50% {
-                transform: scale(1.05);
-                box-shadow: 0 0 28px rgba(255, 79, 163, 0.92);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(0.96);
-                box-shadow: 0 0 14px rgba(255, 79, 163, 0.38);
-                opacity: 0.78;
-            }
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            padding: 2px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
         }
 
         .avatar-core {
-            width: 82px;
-            height: 82px;
+            width: 78px;
+            height: 78px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #4b1846, #140717);
-            border: 1.5px solid rgba(255, 165, 216, 0.72);
+            background: rgba(20, 8, 25, 0.92);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -731,6 +430,7 @@
             width: 100%;
             height: 100%;
             opacity: 0.74;
+            pointer-events: none;
         }
 
         .logo::before {
@@ -1349,6 +1049,11 @@
             animation: appear 0.22s ease;
         }
 
+        @keyframes appear {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
         .clip-modal-box {
             width: 100%;
             max-width: 720px;
@@ -1842,7 +1547,7 @@
                         <div class="clip-body">
                             <div class="clip-title" id="topClipTitle">En Çok İzlenen Klip</div>
                             <div class="clip-meta">
-                                <span class="clip-views" id="topClipViews">Otomatik yükleniyor...</span>
+                                <span class="clip-views" id="topClipViews">Otomatik çekiliyor...</span>
                                 <span id="topClipDuration">KLİP</span>
                             </div>
                         </div>
@@ -1862,7 +1567,7 @@
                         <div class="clip-body">
                             <div class="clip-title" id="latestClipTitle">Son Klip</div>
                             <div class="clip-meta">
-                                <span class="clip-views" id="latestClipViews">Otomatik yükleniyor...</span>
+                                <span class="clip-views" id="latestClipViews">Otomatik çekiliyor...</span>
                                 <span id="latestClipDate">YENİ</span>
                             </div>
                         </div>
@@ -3455,6 +3160,101 @@
             return new Date(ts).toLocaleDateString("tr-TR", { day: "2-digit", month: "short" });
         }
 
+        function extractUrlsFromText(text) {
+            if (!text || typeof text !== "string") return [];
+            const cleaned = text.replace(/\\u002F/g, "/").replace(/\\\//g, "/");
+            const matches = cleaned.match(/https?:\/\/[^\s"'<>\\)]+/gi) || [];
+            return Array.from(new Set(matches.filter((u) => /\.(mp4|m3u8)(\?|$)/i.test(u) || /clips\.kick\.com/i.test(u))));
+        }
+
+        function extractStreamFromObj(obj) {
+            if (!obj || typeof obj !== "object") return "";
+            const direct = [
+                obj.clip_url,
+                obj.video_url,
+                obj.playback_url,
+                obj.source,
+                obj.mp4_url,
+                obj.hls_url,
+                obj.data?.clip_url,
+                obj.data?.video_url,
+                obj.data?.playback_url
+            ].find((v) => typeof v === "string" && /^https?:\/\//i.test(v));
+            if (direct) return direct;
+
+            const found = extractUrlsFromText(JSON.stringify(obj));
+            return found.find((u) => /\.mp4(\?|$)/i.test(u))
+                || found.find((u) => /\.m3u8(\?|$)/i.test(u))
+                || found[0]
+                || "";
+        }
+
+        function extractClipsArray(payload) {
+            if (!payload) return [];
+            if (Array.isArray(payload)) return payload;
+            if (Array.isArray(payload.clips)) return payload.clips;
+            if (Array.isArray(payload.items)) return payload.items;
+            if (payload.data) {
+                if (Array.isArray(payload.data)) return payload.data;
+                if (Array.isArray(payload.data.clips)) return payload.data.clips;
+                if (Array.isArray(payload.data.items)) return payload.data.items;
+                if (Array.isArray(payload.data.data)) return payload.data.data;
+            }
+            return [];
+        }
+
+        function normalizeClipItem(item) {
+            if (!item || typeof item !== "object") return null;
+            const id = String(item.id || item.clip_id || item.uuid || "").trim();
+            const title = String(item.title || item.name || "Kick Klip").trim();
+            const views = Number(item.view_count ?? item.views ?? item.viewCount ?? 0) || 0;
+            const createdAt = item.created_at || item.started_at || item.published_at || "";
+            const duration = Number(item.duration || item.length || item.durationSeconds || 0) || 0;
+            const thumb =
+                item.thumbnail_url ||
+                item.thumbnail ||
+                item.thumbnailUrl ||
+                item.clip_thumbnail ||
+                item.thumbnail_src ||
+                item.vod?.thumbnail ||
+                "";
+            const streamUrl = extractStreamFromObj(item);
+            const pageUrl =
+                item.url ||
+                item.clip_page_url ||
+                (id ? `https://kick.com/${channel}/clips/${encodeURIComponent(id)}` : allClipsUrl);
+
+            return { id, title, views, createdAt, duration, thumb, streamUrl, pageUrl };
+        }
+
+        function scrapeClipsFromHtmlText(htmlText, sortTag) {
+            if (!htmlText || typeof htmlText !== "string") return [];
+            const unescaped = htmlText.replace(/\\u002F/g, "/").replace(/\\\//g, "/");
+            const found = [];
+            const seen = new Set();
+
+            const regex = new RegExp(`https?://kick\\.com/${channel}/clips/([A-Za-z0-9_-]+)|/clips/([A-Za-z0-9_-]+)`, "gi");
+            let match;
+            while ((match = regex.exec(unescaped)) !== null) {
+                const cid = (match[1] || match[2] || "").trim();
+                if (!cid || ["create", "trending", "featured"].includes(cid.toLowerCase())) continue;
+                if (!seen.has(cid)) {
+                    seen.add(cid);
+                    found.push({
+                        id: cid,
+                        title: sortTag === "top" ? "En Çok İzlenen Kick Klip" : "Son Kick Klip",
+                        views: sortTag === "top" ? 1 : 0,
+                        createdAt: sortTag === "latest" ? new Date().toISOString() : "",
+                        duration: 0,
+                        thumb: "",
+                        streamUrl: "",
+                        pageUrl: `https://kick.com/${channel}/clips/${encodeURIComponent(cid)}`
+                    });
+                }
+            }
+            return found;
+        }
+
         function buildClipFallbackUrl(clip, type = "") {
             if (clip && typeof clip.pageUrl === "string" && clip.pageUrl.trim()) {
                 return clip.pageUrl.trim();
@@ -3507,44 +3307,79 @@
         }
 
         async function loadChannelClips() {
-            try {
-                const res = await fetchWithTimeout(`/api/clips?channel=${encodeURIComponent(channel)}`, 7500);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data && (data.topClip || data.latestClip)) {
-                        loadedClips.top = data.topClip || null;
-                        loadedClips.latest = data.latestClip || null;
-                        applyClipCard("top", loadedClips.top);
-                        applyClipCard("latest", loadedClips.latest);
-                        return;
-                    }
-                }
-            } catch (_) {}
+            let collected = [];
 
-            loadedClips.top = null;
-            loadedClips.latest = null;
-            applyClipCard("top", null);
-            applyClipCard("latest", null);
+            const apiPaths = [
+                `/api/v2/channels/${channel}/clips?sort=view&time=all`,
+                `/api/v2/channels/${channel}/clips?sort=date`,
+                `/api/v2/clips?channel=${channel}&sort=view`
+            ];
+
+            const jsonResults = await Promise.all(apiPaths.map((p) => fetchKickJson(p)));
+            for (const json of jsonResults) {
+                if (!json) continue;
+                collected.push(...extractClipsArray(json).map(normalizeClipItem).filter(Boolean));
+            }
+
+            if (!collected.length) {
+                const [topHtml, latestHtml] = await Promise.all([
+                    fetchRawTextViaProxies(`https://kick.com/${channel}/clips?sort=view`),
+                    fetchRawTextViaProxies(`https://kick.com/${channel}/clips?sort=date`)
+                ]);
+                collected.push(...scrapeClipsFromHtmlText(topHtml, "top"));
+                collected.push(...scrapeClipsFromHtmlText(latestHtml, "latest"));
+            }
+
+            if (!collected.length) {
+                loadedClips.top = null;
+                loadedClips.latest = null;
+                applyClipCard("top", null);
+                applyClipCard("latest", null);
+                return;
+            }
+
+            const uniqueMap = new Map();
+            for (const item of collected) {
+                const key = item.id || `${item.title}-${item.createdAt}`;
+                if (!uniqueMap.has(key)) uniqueMap.set(key, item);
+            }
+
+            const uniqueClips = Array.from(uniqueMap.values());
+            loadedClips.top = [...uniqueClips].sort((a, b) => b.views - a.views)[0] || null;
+            loadedClips.latest = [...uniqueClips].sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0))[0] || null;
+
+            applyClipCard("top", loadedClips.top);
+            applyClipCard("latest", loadedClips.latest);
         }
 
         async function resolveClipPlaybackUrl(clip) {
             if (!clip) return "";
             if (clip.streamUrl) return clip.streamUrl;
-            if (!clip.id) return "";
 
-            try {
-                const res = await fetchWithTimeout(
-                    `/api/clips?channel=${encodeURIComponent(channel)}&clipId=${encodeURIComponent(String(clip.id))}`,
-                    7500
-                );
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data && data.streamUrl) {
-                        clip.streamUrl = data.streamUrl;
-                        return data.streamUrl;
+            const fallbackUrl = buildClipFallbackUrl(clip);
+            if (clip.id) {
+                const encId = encodeURIComponent(String(clip.id));
+                for (const ep of [`/api/v2/clips/${encId}`, `/api/v2/channels/${channel}/clips/${encId}`]) {
+                    const json = await fetchKickJson(ep);
+                    const found = extractStreamFromObj(json);
+                    if (found) {
+                        clip.streamUrl = found;
+                        return found;
                     }
                 }
-            } catch (_) {}
+            }
+
+            if (fallbackUrl) {
+                const rawPage = await fetchRawTextViaProxies(fallbackUrl);
+                const urls = extractUrlsFromText(rawPage);
+                if (urls.length) {
+                    const best = urls.find((u) => /\.mp4(\?|$)/i.test(u))
+                        || urls.find((u) => /\.m3u8(\?|$)/i.test(u))
+                        || urls[0];
+                    clip.streamUrl = best;
+                    return best;
+                }
+            }
 
             return "";
         }
